@@ -121,11 +121,11 @@ execute as @e[name=contingency,distance=0..] if score @s mr_ability_contingency_
 execute as @e[name=contingency,distance=0..] at @s run particle witch ~ ~.1 ~ .1 .1 .1 0 5
 
 
-execute as @a[team=!rift_party] if score @s mr_player_invite_queue matches -2147483648.. if score @s mr_player_invite_queue = @a[limit=1,team=rift_party] mr_player_invite_id run function mr_b:general/lobby_menu/party/invite_sent
-execute as @a[team=!rift_party] if score @s mr_shop_book_index matches -50 run function mr_b:general/lobby_menu/party/accept_invite
-execute as @a[team=!rift_party] if score @s mr_shop_book_index matches -51 run function mr_b:general/lobby_menu/party/decline_invite
+execute as @a[team=!rift_party] if score @s mr_player_invite_queue matches -2147483648.. if score @s mr_player_invite_queue = @a[limit=1,team=rift_party] mr_player_invite_id run function mr_b:ui/lobby/action/party/invite_sent
+execute as @a[team=!rift_party] if score @s mr_shop_book_index matches -50 run function mr_b:ui/lobby/action/party/accept_invite
+execute as @a[team=!rift_party] if score @s mr_shop_book_index matches -51 run function mr_b:ui/lobby/action/party/decline_invite
 execute as @a[tag=invitation_sent] run scoreboard players add @s mr_player_invite_expire 1
-execute as @a if score @s mr_player_invite_expire matches 200.. run function mr_b:general/lobby_menu/party/decline_invite
+execute as @a if score @s mr_player_invite_expire matches 200.. run function mr_b:ui/lobby/action/party/decline_invite
 
 
 execute as @e[tag=mr_projectile_body,distance=0..] run tag @s add throwable_in_air
@@ -157,9 +157,9 @@ execute as @e[tag=!checked,distance=0..,type=item] on origin run function mr_b:s
 execute as @e[tag=!checked,distance=0..,type=item] run tag @s add checked
 
 execute as @e[type=item_display,tag=camera] run scoreboard players add @s camera_time 1
-execute as @e[type=item_display,tag=camera,scores={camera_time=30..}] at @s run function mr_b:general/camera_cutscene/clear_camera
+execute as @e[type=item_display,tag=camera,scores={camera_time=35..}] at @s run function mr_b:general/camera_cutscene/clear_camera
 
 execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{shop_item:1b}}}}] as @e[type=minecraft:chest_minecart,tag=menu_cart] at @s run function mr_b:ui/shop/tick
 kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{shop_item:1b}}}}]
-execute as @e[tag=menu_cart,type=minecraft:chest_minecart] at @s as @a if score @s shop_id = @e[tag=menu_cart,type=minecraft:chest_minecart,limit=1,sort=nearest] shop_id at @s anchored eyes run tp @e[tag=menu_cart,type=minecraft:chest_minecart,limit=1,sort=nearest] ^ ^-.4 ^1.6
+execute as @e[tag=menu_cart,type=minecraft:chest_minecart] at @s as @a if score @s shop_id = @e[tag=menu_cart,type=minecraft:chest_minecart,limit=1,sort=nearest] shop_id at @s anchored eyes run tp @e[tag=menu_cart,type=minecraft:chest_minecart,limit=1,sort=nearest] ~ ~1.25 ~
 

@@ -1,6 +1,6 @@
 # warn-off execute-group
-execute if entity @s[tag=party_alive] run title @s actionbar {text:"-- All items SOLD --",bold:true,color:"dark_red"}
-execute if entity @s[tag=party_alive] run function mr_b:sfx/item_sold
+title @s actionbar {text:"-- All items SOLD --",bold:true,color:"dark_red"}
+function mr_b:sfx/item_sold
 scoreboard players set @s mr_shop_player_currency 1000
 scoreboard players reset @s mr_shop_item_set 
 
@@ -39,6 +39,9 @@ tag @s remove blunt_cut_user
 tag @s remove hailstorm_user
 tag @s remove steel_garden_user
 tag @s remove null_command_user
+tag @s remove eclipse_user
+tag @s remove eclipse_used
+tag @s remove eclipse_effect_used
 
 tag @s remove class_dps
 tag @s remove class_tank
@@ -55,6 +58,10 @@ scoreboard players reset @a mr_ability_sanc_cd
 scoreboard players reset @a mr_ability_guide_kill
 scoreboard players reset @a mr_ability_whirlwind_kill
 scoreboard players reset @a mr_ability_blunt_kill
+scoreboard players reset @a mr_ability_null_command_cd
+scoreboard players reset @a mr_ability_steel_garden_cd
+scoreboard players reset @a mr_ability_eclipse_cd
+
 
 advancement revoke @s only mr_b:item_set_shop/item_set_1
 advancement revoke @s only mr_b:item_set_shop/item_set_2

@@ -36,6 +36,9 @@ tag @s remove blunt_cut_user
 tag @s remove hailstorm_user
 tag @s remove steel_garden_user
 tag @s remove null_command_user
+tag @s remove eclipse_user
+tag @s remove eclipse_used
+tag @s remove eclipse_effect_used
 
 tag @s remove class_dps
 tag @s remove class_tank

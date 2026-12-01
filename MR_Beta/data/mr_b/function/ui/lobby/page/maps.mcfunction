@@ -29,5 +29,5 @@ item replace entity @s container.11 with minecraft:netherrack[custom_data={lobby
 item replace entity @s container.12 with minecraft:smooth_stone[custom_data={lobby_item:1b,btn:"map_skyline"},custom_name={text:"Skyline",italic:false,color:"green",bold:true}] 1
 item replace entity @s container.13 with minecraft:stripped_pale_oak_log[custom_data={lobby_item:1b,btn:"map_shrine"},custom_name={text:"Shrine",italic:false,color:"dark_red",bold:true}] 1
 item replace entity @s container.14 with minecraft:mud_bricks[custom_data={lobby_item:1b,btn:"map_fiesta"},custom_name={text:"Fiesta",italic:false,color:"green",bold:true}] 1
-item replace entity @s container.15 with minecraft:bricks[custom_data={lobby_item:1b,btn:"map_warehouse"},custom_name={text:"Warehouse",italic:false,color:"dark_red",bold:true}] 1
+item replace entity @s container.15 with minecraft:bricks[custom_data={lobby_item:1b,btn:"map_warehouse"},custom_name={text:"Warehouse",italic:false,color:"green",bold:true}] 1
 item replace entity @s container.22 with minecraft:arrow[custom_data={lobby_item:1b,btn:"go_main_settings"},custom_name={text:"Back",italic:false,color:"white",bold:true}] 1

@@ -6,4 +6,5 @@ execute unless entity @e[type=minecraft:chest_minecart,tag=lobby_cart,limit=1] r
 execute as @e[type=minecraft:chest_minecart,tag=lobby_cart] at @s run function mr_b:ui/lobby/cart_check
 
 # buttons that were dropped (Q or click outside the GUI)
+execute if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{lobby_item:1b}}}}] as @e[type=minecraft:chest_minecart,tag=lobby_cart] if score @s lobby_id = #me lobby_id run function mr_b:ui/lobby/draw
 kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{lobby_item:1b}}}}]

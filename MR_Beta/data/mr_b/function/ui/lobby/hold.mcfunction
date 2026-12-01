@@ -8,7 +8,7 @@ scoreboard players operation #me lobby_id = @s lobby_id
 
 # move the existing chest to 1.7 blocks in front of the eyes (hitbox centred on the crosshair)
 scoreboard players set #found lobby_tmp 0
-execute anchored eyes positioned ^ ^ ^1.7 as @e[type=minecraft:chest_minecart,tag=lobby_cart] if score @s lobby_id = #me lobby_id store success score #found lobby_tmp run tp @s ~ ~-0.35 ~
+execute anchored eyes positioned ~ ~1.25 ~ as @e[type=minecraft:chest_minecart,tag=lobby_cart] if score @s lobby_id = #me lobby_id store success score #found lobby_tmp run tp @s ~ ~ ~
 
 # no chest yet: spawn one and draw it
-execute if score #found lobby_tmp matches 0 anchored eyes positioned ^ ^ ^1.7 run function mr_b:ui/lobby/summon
+execute if score #found lobby_tmp matches 0 anchored eyes positioned ^ ^ ^1.5 run function mr_b:ui/lobby/summon

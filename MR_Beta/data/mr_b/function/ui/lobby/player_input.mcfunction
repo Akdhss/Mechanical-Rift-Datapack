@@ -43,4 +43,4 @@ execute if items entity @s player.cursor *[custom_data~{btn:"map_warehouse"}] ru
 
 # --- always: take the button off the cursor and redraw the chest ---
 item replace entity @s player.cursor with minecraft:air
-function mr_b:ui/lobby/render
+execute as @a[team=rift_party] run function mr_b:ui/lobby/render

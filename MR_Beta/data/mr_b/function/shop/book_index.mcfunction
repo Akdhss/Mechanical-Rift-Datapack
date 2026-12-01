@@ -79,6 +79,7 @@ execute if score @s mr_shop_book_index matches 80 run scoreboard players set @s 
 execute if score @s mr_shop_book_index matches 81 run scoreboard players set @s mr_shop_ability 20
 execute if score @s mr_shop_book_index matches 82 run scoreboard players set @s mr_shop_ability 21
 execute if score @s mr_shop_book_index matches 83 run scoreboard players set @s mr_shop_ability 22
+execute if score @s mr_shop_book_index matches 88 run scoreboard players set @s mr_shop_ability 23
 
 #consumable
 execute if score @s mr_shop_book_index matches 1 run scoreboard players set @s mr_shop_item 1

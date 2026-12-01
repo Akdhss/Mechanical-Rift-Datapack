@@ -265,6 +265,10 @@ execute if entity @s[tag=null_command_user,tag=null_command_used] if score @s mr
 execute if entity @s[tag=null_command_user,tag=null_command_used] if score @s mr_ability_null_command_cd matches 1.. run scoreboard players remove @s mr_ability_null_command_cd 1
 execute if score @s mr_ability_null_command_pulse matches 1.. run function mr_b:voiceline/domain_null_command
 
+execute if entity @s[tag=eclipse_user,tag=eclipse_used] if score @s mr_ability_eclipse_cd matches ..0 run function mr_b:ability/shield/eclipse/eclipse_give
+execute if entity @s[tag=eclipse_user,tag=eclipse_used] if score @s mr_ability_eclipse_cd matches 1.. run scoreboard players remove @s mr_ability_eclipse_cd 1
+execute if entity @s[tag=eclipse_user,tag=eclipse_used,tag=!eclipse_effect_used] if score @s mr_ability_eclipse_wind_up matches ..0 run function mr_b:ability/shield/eclipse/eclipse_effect
+execute if entity @s[tag=eclipse_user,tag=eclipse_used,tag=!eclipse_effect_used] if score @s mr_ability_eclipse_wind_up matches 1.. run scoreboard players remove @s mr_ability_eclipse_wind_up 1
 
 #execute if items entity @s weapon.* *[enchantments~[{enchantments:"mr_b:weapon/shield/counterstance/counterstance"}]] if score @s mr_player_shield_use matches 1 run function mr_b:enchant/shield/counterstance/hold
 

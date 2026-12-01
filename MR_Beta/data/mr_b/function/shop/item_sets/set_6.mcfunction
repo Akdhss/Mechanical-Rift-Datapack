@@ -10,14 +10,19 @@ give @s bow[custom_name="Dawn's Good Intentions",rarity=epic,enchantments={infin
 give @s cooked_beef 36
 give @s ender_pearl 4
 
+scoreboard players reset @s mr_ability_eclipse_cd
+scoreboard players reset @s mr_ability_eclipse_wind_up
 
-give @s potion[potion_contents={custom_color:15333398},custom_name=[{"text":"Divinity","italic":false}],max_stack_size=64,lore=[[{"text":"Use to bring back an ally from the other side."}]],rarity=epic,consumable={consume_seconds:1000000000,animation:bow,has_consume_particles:0b},custom_data={ability:true}] 2
+give @s potion[potion_contents={custom_color:8439583},custom_name=[{"text":"[ Ultimate ] Eclipse","italic":false}],lore=[["Use to bring light and darkness into alignment, binding enemies beneath the eclipse and restoring those who have fallen."]],rarity=epic,consumable={consume_seconds:1000000000,animation:bow,has_consume_particles:0b},use_cooldown={seconds:1,cooldown_group:nondroppable},max_stack_size=1,custom_data={ability:true}]
+
+
 give @s potion[max_stack_size=99,consumable={consume_seconds:.5,animation:"drink",sound:"item.totem.use"},potion_contents={potion:"minecraft:strong_healing",custom_effects:[{id:"minecraft:absorption",amplifier:1,duration:200,show_particles:0b,show_icon:0b},{id:"minecraft:speed",amplifier:1,duration:200,show_particles:0b,show_icon:0b}]},custom_name={"bold":true,"color":"dark_aqua","text":"Emergency Kit II"}] 1
 
 item replace entity @s container.17 with arrow
 
 scoreboard players reset @s mr_shop_item_set
 tag @s add item_set_bought
+tag @s add eclipse_user
 
 tag @s add class_support
 

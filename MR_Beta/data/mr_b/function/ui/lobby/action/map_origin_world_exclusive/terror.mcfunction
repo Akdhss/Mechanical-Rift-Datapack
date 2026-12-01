@@ -3,6 +3,7 @@ say map selected [terror]
 scoreboard players reset @s mr_player_map_menu_toggle
 function mr_b:set_placement/spawn_reset
 tp @s 102 56 52
+spawnpoint @a[team=rift_party] 102 56 52
 execute positioned 96.50 57.00 29.53 run function mr_b:set_placement/player_spawn
 execute positioned 77.48 57.00 53.59 run function mr_b:set_placement/east_spawn
 execute positioned 122.40 57.00 53.52 run function mr_b:set_placement/north_spawn

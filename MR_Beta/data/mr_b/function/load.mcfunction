@@ -269,6 +269,8 @@ scoreboard objectives add mr_ability_steel_garden_cd dummy
 scoreboard objectives add mr_ability_null_command_cd dummy
 scoreboard objectives add mr_ability_null_command_dr dummy
 scoreboard objectives add mr_ability_null_command_pulse dummy
+scoreboard objectives add mr_ability_eclipse_wind_up dummy
+scoreboard objectives add mr_ability_eclipse_cd dummy
 
 scoreboard objectives add mr_throwable_grenade_link dummy
 scoreboard objectives add mr_throwable_impact_cd dummy

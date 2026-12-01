@@ -25,6 +25,7 @@ execute if score @s shop_page_extra matches 3 if items entity @s player.cursor *
 execute if score @s shop_page_extra matches 3 if items entity @s player.cursor *[minecraft:custom_data~{btn_id:3}] run trigger mr_shop_book_index set 41
 execute if score @s shop_page_extra matches 3 if items entity @s player.cursor *[minecraft:custom_data~{btn_id:4}] run trigger mr_shop_book_index set 80
 execute if score @s shop_page_extra matches 3 if items entity @s player.cursor *[minecraft:custom_data~{btn_id:5}] run trigger mr_shop_book_index set 81
+execute if score @s shop_page_extra matches 3 if items entity @s player.cursor *[minecraft:custom_data~{btn_id:6}] run trigger mr_shop_book_index set 88
 
 # Mobility abilities
 execute if score @s shop_page_extra matches 4 if items entity @s player.cursor *[minecraft:custom_data~{btn_id:1}] run trigger mr_shop_book_index set 23

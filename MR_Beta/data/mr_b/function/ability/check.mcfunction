@@ -29,12 +29,10 @@ execute if items entity @s weapon.* *[potion_contents={custom_color:8782047}] ru
 #ultimate
 execute if items entity @s weapon.* *[potion_contents={custom_color:15786192}] run function mr_b:enchant/sword/blade_call/blade_call_activate
 execute if items entity @s weapon.* *[potion_contents={custom_color:16752722}] run function mr_b:ability/axe/blunt_cut/blunt_cut_activate
-
-
-#domain
 execute if items entity @s weapon.* *[potion_contents={custom_color:1441913}] run function mr_b:ability/domain/hailstorm/hailstorm_activation
 execute if items entity @s weapon.* *[potion_contents={custom_color:10592673}] run function mr_b:ability/domain/steel_garden/activation
 execute if items entity @s weapon.* *[potion_contents={custom_color:50636}] run function mr_b:ability/domain/null_command/activation
+execute if items entity @s weapon.* *[potion_contents={custom_color:8439583}] run function mr_b:ability/shield/eclipse/eclipse_activate
 
 
 

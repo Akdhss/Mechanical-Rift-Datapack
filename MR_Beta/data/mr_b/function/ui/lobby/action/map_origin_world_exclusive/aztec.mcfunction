@@ -10,4 +10,5 @@ execute positioned -38.53 57.00 51.40 run function mr_b:set_placement/south_spaw
 execute positioned -38.44 57.00 33.55 run function mr_b:set_placement/west_spawn
 execute positioned 32 57 68 run function mr_b:set_placement/player_spawn
 tp @s -17 57 80
+spawnpoint @a[team=rift_party] -17 57 80
 scoreboard players reset @s mr_player_map_menu_toggle
