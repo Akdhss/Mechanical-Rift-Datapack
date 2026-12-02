@@ -17,6 +17,8 @@ execute if entity @s[tag=silenced] run return fail
 
 
 
+execute at @s[tag=trademark_death_spawn] unless entity @e[distance=..0.1,limit=1,tag=death_effect_check] run summon marker ~ ~ ~ {CustomName:"trademark",Tags:["trap_winding","delayed_trap","trap","trap_activated"]}
+
 
 
 

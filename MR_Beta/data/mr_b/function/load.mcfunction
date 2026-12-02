@@ -271,6 +271,8 @@ scoreboard objectives add mr_ability_null_command_dr dummy
 scoreboard objectives add mr_ability_null_command_pulse dummy
 scoreboard objectives add mr_ability_eclipse_wind_up dummy
 scoreboard objectives add mr_ability_eclipse_cd dummy
+scoreboard objectives add mr_ability_rendezvous_delay dummy
+scoreboard objectives add mr_ability_rendezvous_cd dummy
 
 scoreboard objectives add mr_throwable_grenade_link dummy
 scoreboard objectives add mr_throwable_impact_cd dummy
@@ -280,6 +282,7 @@ scoreboard objectives add mr_throwable_molotov_tick dummy
 
 scoreboard objectives add mr_custom_weapon_headhunter_ammo dummy
 scoreboard objectives add mr_custom_weapon_headhunter_reload_time dummy
+scoreboard objectives add mr_custom_weapon_headhunter_shot_delay dummy
 
 
 scoreboard objectives add mr_trap_arm_time dummy
@@ -368,3 +371,11 @@ bossbar set minecraft:obj_storm color blue
 
 bossbar add obj_extract [{"text":"Objective [ Extract ]","bold":true,"color":"#e7c119"}]
 bossbar set minecraft:obj_extract color yellow
+
+# ---- bow engine ----
+function mr_b:bow/load
+
+# ---- one-time cleanup of the old command-applied Sturdy Body modifiers (now native) ----
+execute as @a run attribute @s minecraft:knockback_resistance modifier remove sturdy_body
+execute as @a run attribute @s minecraft:explosion_knockback_resistance modifier remove sturdy_body
+

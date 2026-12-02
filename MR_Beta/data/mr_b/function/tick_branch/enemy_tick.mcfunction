@@ -29,7 +29,7 @@ execute if entity @s[tag=mr_ratio_target] at @s run particle crit ~ ~2.5 ~ 0.1 0
 execute if entity @s[type=vex,team=rift_enemy] as @s[type=vex,team=rift_enemy] run scoreboard players add @s mr_enemy_vex_expire 1
 execute if entity @s[type=vex,team=rift_enemy] as @s[type=vex,team=rift_enemy] if score @s mr_enemy_vex_expire matches 1200.. run kill @s
 
-execute if entity @s[tag=deadshot,tag=!mr_freeze,tag=!silenced,distance=0..] at @s on target if entity @s[team=rift_party,distance=0..] as @n[tag=deadshot,distance=0..] run function mr_b:random_event/base_event/deadshot/fire/wind_up
+execute if entity @s[tag=deadshot,tag=!mr_freeze,tag=!silenced] at @s on target if entity @s[team=rift_party] as @n[tag=deadshot] run function mr_b:random_event/base_event/deadshot/fire/wind_up
 
 execute unless score @s mr_effect_bind_time matches 0.. run scoreboard players set @s mr_effect_bind_time 0
 execute unless score @s mr_effect_cold_time matches 0.. run scoreboard players set @s mr_effect_cold_time 0
@@ -39,11 +39,11 @@ execute unless score @s mr_effect_stun_time matches 0.. run scoreboard players s
 execute unless score @s mr_effect_disarm_time matches 0.. run scoreboard players set @s mr_effect_disarm_time 0
 
 execute if entity @s[name=mirror_face] run tag @s add mirror_death_state
-execute if entity @s[name=mirror_face,distance=0..] at @s as @e[name=Mirror,distance=0..] if score @s mr_special_enemy_mirror_link = @n[name=mirror_face,distance=0..] mr_special_enemy_mirror_link as @n[name=mirror_face,distance=0..] run tag @s remove mirror_death_state
+execute if entity @s[name=mirror_face] at @s as @e[name=Mirror] if score @s mr_special_enemy_mirror_link = @n[name=mirror_face] mr_special_enemy_mirror_link as @n[name=mirror_face] run tag @s remove mirror_death_state
 execute if entity @s[tag=mirror_death_state] run kill @s
 
 execute if entity @s[name=Mirror] run tag @s add mirror_death_state
-execute if entity @s[name=Mirror,distance=0..] as @e[name=mirror_face,distance=0..] if score @s mr_special_enemy_mirror_link = @n[name=Mirror,distance=0..] mr_special_enemy_mirror_link as @n[name=Mirror,distance=0..] run tag @s remove mirror_death_state
+execute if entity @s[name=Mirror] as @e[name=mirror_face] if score @s mr_special_enemy_mirror_link = @n[name=Mirror] mr_special_enemy_mirror_link as @n[name=Mirror] run tag @s remove mirror_death_state
 execute if entity @s[tag=mirror_death_state] run kill @s
 
 execute if entity @s[name=sentinel,tag=!silenced] run scoreboard players add @s mr_special_enemy_sentinel_wind 1

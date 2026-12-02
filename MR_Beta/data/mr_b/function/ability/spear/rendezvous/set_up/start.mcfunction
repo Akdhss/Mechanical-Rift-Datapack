@@ -1,0 +1,15 @@
+
+
+tag @s add anchor_set_up
+
+playsound mr_b:skill/rendezvous/rendezvous_deploy master @a ~ ~ ~
+
+execute positioned ~ ~ ~ anchored eyes run function mr_b:ability/spear/rendezvous/set_up/laser
+
+
+execute as @e[name=anchor_1] at @s run tp @e[name=anchor_1_body,predicate=mr_b:find/match_id] ~ ~ ~
+execute as @e[name=anchor_2] at @s run tp @e[name=anchor_2_body,predicate=mr_b:find/match_id] ~ ~ ~
+
+scoreboard players reset .distance global_range
+tag @s remove anchor_set_up
+tag @s remove set_up_done

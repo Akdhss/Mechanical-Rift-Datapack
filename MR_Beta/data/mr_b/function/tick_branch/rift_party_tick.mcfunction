@@ -16,28 +16,13 @@ execute if score @s mr_enchant_lily_hp matches ..0 run scoreboard players reset 
 execute if score @s mr_enchant_lily_time matches 1.. run scoreboard players remove @s mr_enchant_lily_time 1
 execute if score @s mr_enchant_lily_time matches ..0 run function mr_b:enchant/armor/chestplate/lily/lily_proc
 
-execute if entity @s[tag=party_alive,distance=0..] if entity @e[name=player_spawn,tag=run_ongoing,distance=0..,type=marker] run clear @s glass_bottle
+execute if entity @s[tag=party_alive] if entity @e[name=player_spawn,tag=run_ongoing,type=marker] run clear @s glass_bottle
 
 execute if entity @s[tag=hailstorm_buff] run tag @s remove hailstorm_buff
 
-execute if score @s mr_player_bow_launch matches 1.. run function mr_b:player/bow_reset
-execute unless items entity @s weapon.* bow run function mr_b:player/bow_reset
-execute if entity @s[tag=charging_bow,advancements={mr_b:bow_charge=false}] run function mr_b:player/bow_charging
 
-execute if score @s mr_enchant_debil_time matches 1.. run scoreboard players remove @s mr_enchant_debil_time 1
-execute if score @s mr_enchant_debil_time matches ..0 at @s run function mr_b:sfx/skill_ready
-execute if score @s mr_enchant_debil_time matches ..0 run title @s actionbar [{text:"-- Debilitation Ready! --",color:"gold"}]
-execute if score @s mr_enchant_debil_time matches ..0 run scoreboard players reset @s mr_enchant_debil_time
 
-execute if score @s mr_enchant_aether_time matches 1.. run scoreboard players remove @s mr_enchant_aether_time 1
-execute if score @s mr_enchant_aether_time matches ..0 at @s run function mr_b:sfx/skill_ready
-execute if score @s mr_enchant_aether_time matches ..0 run title @s actionbar [{text:"-- Aetherline Ready! --",color:"gold"}]
-execute if score @s mr_enchant_aether_time matches ..0 run scoreboard players reset @s mr_enchant_aether_time
 
-execute if score @s mr_enchant_sonic_time matches 1.. run scoreboard players remove @s mr_enchant_sonic_time 1
-execute if score @s mr_enchant_sonic_time matches ..0 at @s run function mr_b:sfx/skill_ready
-execute if score @s mr_enchant_sonic_time matches ..0 run title @s actionbar [{text:"-- Sonic Boom Ready! --",color:"gold"}]
-execute if score @s mr_enchant_sonic_time matches ..0 run scoreboard players reset @s mr_enchant_sonic_time
 
 execute if score @s mr_enemy_credit_drop matches 8.. run function mr_b:enemy_wave/enemy_credit_drop
 execute unless score @s mr_shop_player_currency_check = @s mr_shop_player_currency run function mr_b:shop/credit_check
@@ -50,16 +35,16 @@ execute if score @s mr_trap_placement_cooldown matches ..0 run scoreboard player
 execute if entity @s[tag=enchant_upgrade_active] run scoreboard players add @s mr_player_enchant_time 1
 execute if entity @s[tag=enchant_upgrade_active] if score @s mr_player_enchant_time matches 400.. at @s run function mr_b:shop/enchant/upgrade_enchant/enchant_cleanse
 
+# bow cooldowns (see mr_b:bow/cooldown/*): only the ones that are running do any work
+execute if score @s mr_enchant_debil_time matches 1.. run function mr_b:bow/cooldown/debilitation
+execute if score @s mr_enchant_aether_time matches 1.. run function mr_b:bow/cooldown/aetherline
+execute if score @s mr_enchant_sonic_time matches 1.. run function mr_b:bow/cooldown/sonic_boom
+
 execute if score @s mr_enchant_coal_cd matches 1.. run scoreboard players remove @s mr_enchant_coal_cd 1
 execute if score @s mr_enchant_coal_cd matches 1 at @s run function mr_b:enchant/bow/coalescence/coal_ready
 execute if score @s mr_enchant_coal_cd matches ..0 run scoreboard players reset @s mr_enchant_coal_cd
 
 
-execute if items entity @s armor.chest *[enchantments~[{enchantments:"mr_b:armor/chest/sturdy_body/sturdy_body"}]] run attribute @s knockback_resistance modifier add sturdy_body 0.45 add_value
-execute if items entity @s armor.chest *[enchantments~[{enchantments:"mr_b:armor/chest/sturdy_body/sturdy_body"}]] run attribute @s explosion_knockback_resistance modifier add sturdy_body 0.45 add_value
-execute unless items entity @s armor.chest *[enchantments~[{enchantments:"mr_b:armor/chest/sturdy_body/sturdy_body"}]] run attribute @s knockback_resistance modifier remove sturdy_body
-execute unless items entity @s armor.chest *[enchantments~[{enchantments:"mr_b:armor/chest/sturdy_body/sturdy_body"}]] run attribute @s explosion_knockback_resistance modifier remove sturdy_body
-execute if items entity @s armor.chest *[enchantments~[{enchantments:"mr_b:armor/chest/sturdy_body/sturdy_body"}]] run effect give @s slowness 1 0 true
 
 execute if items entity @s armor.chest *[enchantments~[{enchantments:"mr_b:armor/chest/determination/determination"}]] at @s[tag=determination_active] run function mr_b:enchant/armor/chestplate/determination/determination_tick
 
@@ -73,8 +58,8 @@ execute if entity @s[tag=class_rich] run item modify entity @s armor.chest mr_b:
 execute if entity @s[tag=class_rich] run item modify entity @s armor.legs mr_b:repair
 execute if entity @s[tag=class_rich] run item modify entity @s armor.feet mr_b:repair
 
-execute at @e[name=player_spawn,distance=0..,type=marker] if entity @s[team=rift_party,distance=..6,tag=party_alive] run advancement grant @s only mr_b:shop_setting/shop_enable
-execute at @e[name=player_spawn,distance=0..,type=marker] if entity @s[team=rift_party,distance=6.25..,tag=party_alive] run advancement grant @s only mr_b:shop_setting/shop_disable
+execute at @e[name=player_spawn,type=marker] if entity @s[team=rift_party,distance=..6,tag=party_alive] run advancement grant @s only mr_b:shop_setting/shop_enable
+execute at @e[name=player_spawn,type=marker] if entity @s[team=rift_party,distance=6.25..,tag=party_alive] run advancement grant @s only mr_b:shop_setting/shop_disable
 
 execute if items entity @s weapon.mainhand *[enchantments~[{enchantments:"mr_b:weapon/axe/ratio/ratio"}]] at @s if entity @e[team=rift_enemy,tag=!mr_ratio_target,distance=..10] run scoreboard players add @s mr_enchant_ratio_time 1
 execute if score @s[tag=blunt_cut_user,tag=ultimate_active] mr_enchant_ratio_time matches 55 run function mr_b:enchant/axe/ratio/ratio_mark_apply
@@ -88,7 +73,7 @@ execute unless items entity @s armor.chest *[enchantments~[{enchantments:"mr_b:a
 execute if entity @s[tag=!party_alive,tag=!party_dead] if score @s ready_state matches 1 at @s run particle dust{color:[0.0,0.84,0.14],scale:1} ~ ~2.5 ~ 0 0 0 0 1
 execute if entity @s[tag=!party_alive,tag=!party_dead] if score @s ready_state matches 0 at @s run particle dust{color:[0.84,0.0,0.0],scale:1} ~ ~2.5 ~ 0 0 0 0 1
 
-execute if entity @e[name=player_spawn,tag=run_ongoing,distance=0..,type=marker] if entity @s[tag=party_alive,distance=0..] if score @s player_death matches 1.. at @s run function mr_b:mechanics/active_death
+execute if entity @e[name=player_spawn,tag=run_ongoing,type=marker] if entity @s[tag=party_alive] if score @s player_death matches 1.. at @s run function mr_b:mechanics/active_death
 
 execute if entity @s[tag=party_healthy] if score @s mr_player_hp matches ..10 run function mr_b:player/critical_health_announcement
 execute if entity @s[tag=!party_healthy] if score @s mr_player_hp matches 11.. run function mr_b:player/critical_health_revoke
@@ -117,34 +102,34 @@ execute unless score @s mr_effect_disarm_time matches 0.. run scoreboard players
 
 
 
-execute if entity @e[tag=run_ongoing,distance=0..] if entity @e[tag=wave_mob,distance=0..] run bossbar set wave_progress players @a[team=rift_party,distance=0..]
+execute if entity @e[tag=run_ongoing] if entity @e[tag=wave_mob] run bossbar set wave_progress players @a[team=rift_party]
 
 
 
-execute as @e[predicate=mr_b:item_nondroppable,distance=0..,type=item] at @s on origin run data modify entity @e[sort=nearest,limit=1,predicate=mr_b:item_nondroppable,distance=0..,type=item] Owner set from entity @s UUID
-execute as @e[predicate=mr_b:item_nondroppable,distance=0..,type=item] run data modify entity @s PickupDelay set value 0s
-execute as @e[predicate=mr_b:item_nondroppable,distance=0..,type=item] at @s on origin run tp @e[sort=nearest,limit=1,distance=0..,type=item] @s
+execute as @e[predicate=mr_b:item_nondroppable,type=item] at @s on origin run data modify entity @e[sort=nearest,limit=1,predicate=mr_b:item_nondroppable,type=item] Owner set from entity @s UUID
+execute as @e[predicate=mr_b:item_nondroppable,type=item] run data modify entity @s PickupDelay set value 0s
+execute as @e[predicate=mr_b:item_nondroppable,type=item] at @s on origin run tp @e[sort=nearest,limit=1,type=item] @s
 
 
 
-execute if entity @e[name=player_spawn,tag=!run_ongoing,tag=!wave_starting,distance=0..] store result score @s mr_player_lobby_menu_check run clear @s nether_star[custom_name=[{"text":"Menu","italic":false}]] 0
-execute if entity @e[name=player_spawn,tag=!run_ongoing,tag=!wave_starting,distance=0..] if score @s mr_player_lobby_menu_check matches 2.. run clear @s nether_star[custom_name=[{"text":"Menu","italic":false}]]
+execute if entity @e[name=player_spawn,tag=!run_ongoing,tag=!wave_starting] store result score @s mr_player_lobby_menu_check run clear @s nether_star[custom_name=[{"text":"Menu","italic":false}]] 0
+execute if entity @e[name=player_spawn,tag=!run_ongoing,tag=!wave_starting] if score @s mr_player_lobby_menu_check matches 2.. run clear @s nether_star[custom_name=[{"text":"Menu","italic":false}]]
 
-execute if entity @e[name=player_spawn,tag=!run_ongoing,tag=!wave_starting,distance=0..] run item replace entity @s hotbar.8 with nether_star[food={can_always_eat:1b,nutrition:0,saturation:0},consumable={consume_seconds:99999,animation:none},use_cooldown={seconds:1,cooldown_group:menu_item},custom_name=[{"text":"Lobby Menu","italic":false}],lore=[{text:"Hold this, then right-click the chest minecart.",italic:false,color:"gray"}],rarity=epic,attribute_modifiers=[{type:block_interaction_range,amount:-4.5,slot:mainhand,operation:add_value,id:"1780659174736"}],custom_data={lobby_launcher:1b}]
+execute if entity @e[name=player_spawn,tag=!run_ongoing,tag=!wave_starting] run item replace entity @s hotbar.8 with nether_star[food={can_always_eat:1b,nutrition:0,saturation:0},consumable={consume_seconds:99999,animation:none},use_cooldown={seconds:1,cooldown_group:menu_item},custom_name=[{"text":"Lobby Menu","italic":false}],lore=[{text:"Hold this, then right-click the chest minecart.",italic:false,color:"gray"}],rarity=epic,attribute_modifiers=[{type:block_interaction_range,amount:-4.5,slot:mainhand,operation:add_value,id:"1780659174736"}],custom_data={lobby_launcher:1b}]
 
-execute if entity @e[name=player_spawn,tag=!run_ongoing,tag=!wave_starting,distance=0..] run advancement revoke @s only mr_b:lobby_setting
+execute if entity @e[name=player_spawn,tag=!run_ongoing,tag=!wave_starting] run advancement revoke @s only mr_b:lobby_setting
 execute if score @s mr_player_invite_id matches 0 run scoreboard players add @s mr_player_invite_expire 1
 
 
-execute unless entity @e[name=player_spawn,distance=0..] run title @s actionbar [{text:"-- No Valid Player Spawn Available --",bold:true,color:"dark_red"}]
-execute unless entity @e[name=player_spawn,distance=0..] if score @s mr_player_lobby_menu_toggle matches 1 run function mr_b:general/lobby_menu/menu_off
-execute unless entity @e[name=player_spawn,distance=0..] run clear @s nether_star[custom_name=[{"text":"Menu","italic":false}]]
+execute unless entity @e[name=player_spawn] run title @s actionbar [{text:"-- No Valid Player Spawn Available --",bold:true,color:"dark_red"}]
+execute unless entity @e[name=player_spawn] if score @s mr_player_lobby_menu_toggle matches 1 run function mr_b:general/lobby_menu/menu_off
+execute unless entity @e[name=player_spawn] run clear @s nether_star[custom_name=[{"text":"Menu","italic":false}]]
 
 
 
-execute if entity @e[tag=wave_starting,distance=0..] as @e[distance=0..,type=item] at @s on origin run data modify entity @e[sort=nearest,limit=1,distance=0..,type=item] Owner set from entity @s UUID
-execute if entity @e[tag=wave_starting,distance=0..] as @e[distance=0..,type=item] run data modify entity @s PickupDelay set value 0s
-execute if entity @e[tag=wave_starting,distance=0..] as @e[distance=0..,type=item] at @s on origin run tp @e[sort=nearest,limit=1,distance=0..,type=item] @s
+execute if entity @e[tag=wave_starting] as @e[type=item] at @s on origin run data modify entity @e[sort=nearest,limit=1,type=item] Owner set from entity @s UUID
+execute if entity @e[tag=wave_starting] as @e[type=item] run data modify entity @s PickupDelay set value 0s
+execute if entity @e[tag=wave_starting] as @e[type=item] at @s on origin run tp @e[sort=nearest,limit=1,type=item] @s
 
 execute if entity @s[team=rift_party,tag=ultimate_active] run function mr_b:general/ability/ultimate_active
 execute if entity @s[team=rift_party,tag=ultimate_ready] run function mr_b:general/ability/ultimate_active
@@ -193,7 +178,7 @@ execute if score @s[tag=guiding_wind_user] mr_ability_guide_charge matches 3.. r
 execute if score @s[tag=guiding_wind_user] mr_ability_guide_charge matches 2 run scoreboard players reset @s mr_ability_guide_kill
 
 
-execute if entity @s[tag=blade_call_user,distance=0..] if items entity @s weapon.mainhand *[enchantments~[{enchantments:"mr_b:weapon/sword/blade_call/blade_call"}]] run effect give @s weakness 1 255 true
+execute if entity @s[tag=blade_call_user] if items entity @s weapon.mainhand *[enchantments~[{enchantments:"mr_b:weapon/sword/blade_call/blade_call"}]] run effect give @s weakness 1 255 true
 execute if entity @s[tag=blade_call_user] if score @s mr_enchant_blade_call_kill_ult matches 20.. run function mr_b:enchant/sword/blade_call/blade_call_give
 execute if entity @s[tag=guiding_wind_user] at @s if score @s mr_ability_guide_kill matches 15.. run function mr_b:ability/sword/guiding_wind/guiding_wind_give
 
@@ -280,7 +265,7 @@ execute if entity @s[tag=storm_affected] if score @s mr_obj_storm_effect matches
 
 execute if predicate mr_b:armor_check run title @s actionbar {text:"-- REPAIR ARMOR NOW!! --",bold:true,color:"red"}
 
-execute if entity @e[name=player_spawn,tag=!obj_extract,distance=0..,type=marker] run clear @s *[custom_data~{extract_item:true}]
+execute if entity @e[name=player_spawn,tag=!obj_extract,type=marker] run clear @s *[custom_data~{extract_item:true}]
 execute if entity @s[tag=deposit_cd] run scoreboard players remove @s mr_obj_extract_deposit 1
 execute if entity @s[tag=deposit_cd] if score @s mr_obj_extract_deposit matches ..0 run tag @s remove deposit_cd
 
@@ -294,7 +279,7 @@ execute if score @s mr_player_jump_check matches 0 unless predicate mr_b:on_grou
 
 
 execute if items entity @s player.cursor *[minecraft:custom_data~{shop_item:1b}] at @s run function mr_b:ui/shop/player_input
-execute if items entity @s container.* *[minecraft:custom_data~{shop_item:1b}] as @e[tag=menu_cart,distance=0..,type=minecraft:chest_minecart] at @s run function mr_b:ui/shop/tick
+execute if items entity @s container.* *[minecraft:custom_data~{shop_item:1b}] as @e[tag=menu_cart,type=minecraft:chest_minecart] at @s run function mr_b:ui/shop/tick
 execute if items entity @s container.* *[minecraft:custom_data~{shop_item:1b}] run clear @s *[minecraft:custom_data~{shop_item:1b}]
 
 execute at @s run function mr_b:ui/lobby/player_tick
@@ -308,3 +293,16 @@ execute if items entity @s weapon.* minecraft:written_book[use_cooldown={seconds
 
 execute unless items entity @s weapon.* minecraft:written_book[use_cooldown={seconds:1,cooldown_group:nondroppable}] run kill @e[type=minecraft:chest_minecart,tag=menu_cart,predicate=mr_b:find/match_id]
 
+
+execute if score @s mr_custom_weapon_headhunter_ammo matches ..7 if items entity @s weapon.mainhand *[custom_data~{weapon:headhunter}] run scoreboard players add @s mr_custom_weapon_headhunter_reload_time 1
+execute if score @s mr_custom_weapon_headhunter_reload_time matches 1.. unless items entity @s weapon.mainhand *[custom_data~{weapon:headhunter}] run scoreboard players reset @s mr_custom_weapon_headhunter_reload_time
+execute if score @s mr_custom_weapon_headhunter_reload_time matches 100.. run scoreboard players set @s mr_custom_weapon_headhunter_ammo 8
+execute if score @s mr_custom_weapon_headhunter_reload_time matches 100.. run scoreboard players reset @s mr_custom_weapon_headhunter_reload_time
+
+execute if score @s mr_custom_weapon_headhunter_shot_delay matches 1.. run scoreboard players remove @s mr_custom_weapon_headhunter_shot_delay 1
+
+execute if score @s mr_ability_rendezvous_delay matches 1.. run scoreboard players remove @s mr_ability_rendezvous_delay 1
+execute if score @s mr_ability_rendezvous_cd matches 1.. run scoreboard players remove @s mr_ability_rendezvous_cd 1
+execute if score @s mr_ability_rendezvous_cd matches 1 run function mr_b:ability/spear/rendezvous/refresh
+
+execute if entity @e[tag=anchor_body,predicate=mr_b:find/match_id] as @e[tag=anchor_body,predicate=mr_b:find/match_id] at @s run function mr_b:ability/spear/rendezvous/tick

@@ -26,6 +26,10 @@ execute if items entity @s weapon.* *[potion_contents={custom_color:15300635}] r
 execute if items entity @s weapon.* *[potion_contents={custom_color:14729117}] run function mr_b:ability/axe/cleaving_whirlwind/whirlwind_activate
 execute if items entity @s weapon.* *[potion_contents={custom_color:8782047}] run function mr_b:ability/shield/contingency/contingency
 
+#unique
+execute if items entity @s weapon.* *[potion_contents={custom_color:16046141}] run function mr_b:ability/spear/rendezvous/activate
+
+
 #ultimate
 execute if items entity @s weapon.* *[potion_contents={custom_color:15786192}] run function mr_b:enchant/sword/blade_call/blade_call_activate
 execute if items entity @s weapon.* *[potion_contents={custom_color:16752722}] run function mr_b:ability/axe/blunt_cut/blunt_cut_activate

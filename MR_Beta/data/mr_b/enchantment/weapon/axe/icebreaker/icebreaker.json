@@ -23,7 +23,7 @@
       {
         "effect": {
           "type": "minecraft:run_function",
-          "function": "mr_b:enchant/bow/shatterpoint/shatterpoint"
+          "function": "mr_b:enchant/axe/icebreaker/icebreaker"
         },
         "enchanted": "attacker",
         "affected": "victim"

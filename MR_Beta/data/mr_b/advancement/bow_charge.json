@@ -10,7 +10,7 @@
     }
   },
   "rewards": {
-    "function": "mr_b:player/bow_charging"
+    "function": "mr_b:bow/charge/_"
   },
   "sends_telemetry_event": false
 }

@@ -17,5 +17,37 @@
   "anvil_cost": 0,
   "slots": [
     "chest"
-  ]
+  ],
+  "effects": {
+    "minecraft:attributes": [
+      {
+        "id": "mr_b:sturdy_body.knockback",
+        "attribute": "minecraft:knockback_resistance",
+        "amount": {
+          "type": "minecraft:linear",
+          "base": 0.45,
+          "per_level_above_first": 0.0
+        },
+        "operation": "add_value"
+      },
+      {
+        "id": "mr_b:sturdy_body.explosion_knockback",
+        "attribute": "minecraft:explosion_knockback_resistance",
+        "amount": {
+          "type": "minecraft:linear",
+          "base": 0.45,
+          "per_level_above_first": 0.0
+        },
+        "operation": "add_value"
+      }
+    ],
+    "minecraft:tick": [
+      {
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "mr_b:enchant/armor/chestplate/sturdy_body/sturdy_body"
+        }
+      }
+    ]
+  }
 }

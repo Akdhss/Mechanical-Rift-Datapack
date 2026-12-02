@@ -1,22 +1,46 @@
+execute if score @s mr_custom_weapon_headhunter_ammo matches ..0 run return 0
+execute if score @s mr_custom_weapon_headhunter_shot_delay matches 1.. run return 0
+scoreboard players reset @s mr_custom_weapon_headhunter_reload_time
+scoreboard players set @s mr_custom_weapon_headhunter_shot_delay 5
 tag @s add raycast_hh
 
 #scoreboard players remove @s mr_custom_weapon_headhunter_ammo 1
 
+execute store result score .random global_random run random value 1..3
 
-playsound minecraft:item.trident.throw player @s ~ ~ ~ 0.8 1.6
-playsound minecraft:entity.player.attack.sweep player @s ~ ~ ~ 0.6 1.8
-playsound minecraft:item.crossbow.shoot player @s ~ ~ ~ 0.7 1.7
-playsound minecraft:entity.arrow.shoot player @s ~ ~ ~ 0.5 2.0
-playsound minecraft:entity.phantom.flap player @s ~ ~ ~ 0.4 1.8
-playsound minecraft:block.beacon.ambient player @s ~ ~ ~ 0.3 1.5
+execute if score .random global_random matches 1 run playsound mr_b:custom_weapon/headhunter/hh_shot_self master @s ~ ~ ~ 2 0.9
+execute if score .random global_random matches 2 run playsound mr_b:custom_weapon/headhunter/hh_shot_self master @s ~ ~ ~ 2 1
+execute if score .random global_random matches 3 run playsound mr_b:custom_weapon/headhunter/hh_shot_self master @s ~ ~ ~ 2 1.1
+
+execute store result score .random global_random run random value 1..3
+
+execute if score .random global_random matches 1 run playsound mr_b:custom_weapon/headhunter/hh_shot_ally master @a[tag=!raycast_hh,distance=..24] ~ ~ ~ 2 1
+execute if score .random global_random matches 2 run playsound mr_b:custom_weapon/headhunter/hh_shot_ally2 master @a[tag=!raycast_hh,distance=..24] ~ ~ ~ 2 1
+execute if score .random global_random matches 3 run playsound mr_b:custom_weapon/headhunter/hh_shot_ally3 master @a[tag=!raycast_hh,distance=..24] ~ ~ ~ 2 1
+
+playsound mr_b:custom_weapon/headhunter/hh_shot_ally_far master @a[tag=!raycast_hh,distance=25..] ~ ~ ~ 2 1
 
 
 execute as @a[tag=raycast_hh] anchored eyes positioned ^ ^ ^ run function mr_b:custom_weapon/headhunter/raycast/laser
 
 
 
-tag @e remove hh_hit
+tag @e[tag=hh_hit] remove hh_hit
 tag @s remove raycast_hh
 
 scoreboard players reset .distance global_range
+
+
+
+
+scoreboard players remove @s mr_custom_weapon_headhunter_ammo 1
+
+item replace entity @e[tag=trademark_death_spawn] armor.body with air
+tag @e[tag=trademark_death_spawn] remove trademark_death_spawn
+
+
+execute unless score @s mr_custom_weapon_headhunter_ammo matches 4 unless score @s mr_custom_weapon_headhunter_ammo matches 0 run return fail
+playsound mr_b:custom_weapon/headhunter/hh_shot_self2 master @s ~ ~ ~ 2 1
+
+
 
