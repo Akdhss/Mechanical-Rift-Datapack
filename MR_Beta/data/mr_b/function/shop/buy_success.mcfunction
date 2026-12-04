@@ -34,6 +34,7 @@ execute as @s[tag=!item_set_bought] if score @s mr_shop_item_set matches 7 run f
 execute as @s[tag=!item_set_bought] if score @s mr_shop_item_set matches 8 run function mr_b:shop/item_sets/set_8
 execute as @s[tag=!item_set_bought] if score @s mr_shop_item_set matches 9 run function mr_b:shop/item_sets/set_9
 execute as @s[tag=!item_set_bought] if score @s mr_shop_item_set matches 10 run function mr_b:shop/item_sets/set_10
+execute as @s[tag=!item_set_bought] if score @s mr_shop_item_set matches 11 run function mr_b:shop/item_sets/set_11
 
 scoreboard players reset @s mr_shop_item
 scoreboard players reset @s mr_shop_ability

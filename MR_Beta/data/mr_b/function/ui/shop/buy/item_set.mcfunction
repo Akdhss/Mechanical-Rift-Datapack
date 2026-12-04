@@ -10,3 +10,5 @@ execute if items entity @s player.cursor *[minecraft:custom_data~{btn_id:7,btn_t
 execute if items entity @s player.cursor *[minecraft:custom_data~{btn_id:8,btn_tag:item_set}] run trigger mr_shop_book_index set 46
 execute if items entity @s player.cursor *[minecraft:custom_data~{btn_id:9,btn_tag:item_set}] run trigger mr_shop_book_index set 52
 execute if items entity @s player.cursor *[minecraft:custom_data~{btn_id:10,btn_tag:item_set}] run trigger mr_shop_book_index set 100
+
+execute if items entity @s player.cursor *[minecraft:custom_data~{btn_id:11,btn_tag:item_set}] run trigger mr_shop_book_index set 101

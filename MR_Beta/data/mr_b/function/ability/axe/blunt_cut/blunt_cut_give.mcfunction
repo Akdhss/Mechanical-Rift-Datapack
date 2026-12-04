@@ -1,7 +1,7 @@
 scoreboard players reset @s mr_ability_blunt_kill
 execute if entity @s[tag=ultimate_active] run return fail
 execute if entity @s[tag=ultimate_ready] run return fail
-give @s potion[potion_contents={custom_color:16752722},custom_name=[{"text":"[ Ultimate ] Blunt Cut","italic":false}],max_stack_size=64,lore=[[{"text":"Use to get a blade that takes down enemies under Ratio with ease."}]],rarity=epic,consumable={consume_seconds:1000000000,animation:bow,has_consume_particles:0b},custom_data={ability:true}] 1
+give @s potion[potion_contents={custom_color:16752722},custom_name=[{"text":"[ Ultimate ] Blunt Cut","italic":false}],max_stack_size=64,lore=[[{"text":"Use to get a blade that takes down enemies under Ratio with ease."}]],rarity=epic,consumable={consume_seconds:1000000000,animation:bow,has_consume_particles:0b},use_cooldown={seconds:1,cooldown_group:"minecraft:nondroppable"},custom_data={ability:true}] 1
 
 tellraw @s ["",{text:"-- ",color:"dark_red"},{text:"[ Ultimate ] Blunt Cut Ready",color:"red"},{text:" --",color:"dark_red"}]
 

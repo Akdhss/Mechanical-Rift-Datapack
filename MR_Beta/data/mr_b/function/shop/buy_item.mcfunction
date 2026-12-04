@@ -18,4 +18,10 @@ execute if score @s mr_shop_item matches 15 if score @s mr_shop_player_currency 
 execute if entity @s[tag=failed_purchase] run return fail
 
 
+execute if score @s mr_shop_item matches 16 if score @s mr_shop_player_currency matches ..149 run function mr_b:shop/insufficient_funds
+execute if entity @s[tag=failed_purchase] run return fail
+execute if score @s mr_shop_item matches 16 if entity @s[tag=has_headhunter] run function mr_b:shop/entry/already_unique
+execute if entity @s[tag=failed_purchase] run return fail
+execute if score @s mr_shop_item matches 16 run return run function mr_b:shop/item/item_16
+
 function mr_b:shop/buy_success

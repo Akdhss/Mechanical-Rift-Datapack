@@ -41,12 +41,13 @@ item replace entity @s container.22 with minecraft:netherite_chestplate[lore=[{t
 # ECONOMY
 item replace entity @s container.23 with minecraft:gold_block[lore=[{text:"ECONOMY / INCOME",color:"gold",italic:false},{text:"1000 Credits",color:"gold",italic:false},"",{text:"An economy-focused kit that builds resources throughout",italic:false},{text:"a run. Its golden equipment and weapons provide a themed",italic:false},{text:"combat loadout, while earning 575 Nitronic each wave",italic:false},{text:"offers a major long-term income advantage.",italic:false}],item_name=[{"text":"Nepo Baby","color":"gold","bold":true}],rarity=epic,custom_data={shop_item:1b,btn_id:10,btn_tag:item_set}] 1
 
+item replace entity @s container.5 with minecraft:crossbow[lore=[{text:"DPS / RANGED",color:"red",italic:false},{text:"850 Credits",color:"gold",italic:false},"",{text:"A precision-focused kit built around Tour de Force.",italic:false},{text:"Trademark secures an area with a hidden trap, while",italic:false},{text:"Rendezvous provides a prepared teleport anchor.",italic:false},{text:"Headhunter supplies a powerful sidearm for precise shots.",italic:false}],item_name=[{"text":"Last Shot","color":"red","bold":true}],rarity=epic,custom_data={shop_item:1b,btn_id:11,btn_tag:item_set}] 1
+
 # Fill all unused top-row slots so old page contents cannot remain.
 item replace entity @s container.1 with minecraft:magenta_stained_glass_pane[minecraft:custom_data={shop_item:1b},tooltip_display={hide_tooltip:true}] 1
 item replace entity @s container.2 with minecraft:magenta_stained_glass_pane[minecraft:custom_data={shop_item:1b},tooltip_display={hide_tooltip:true}] 1
 item replace entity @s container.3 with minecraft:magenta_stained_glass_pane[minecraft:custom_data={shop_item:1b},tooltip_display={hide_tooltip:true}] 1
 item replace entity @s container.4 with minecraft:magenta_stained_glass_pane[minecraft:custom_data={shop_item:1b},tooltip_display={hide_tooltip:true}] 1
-item replace entity @s container.5 with minecraft:magenta_stained_glass_pane[minecraft:custom_data={shop_item:1b},tooltip_display={hide_tooltip:true}] 1
 
 execute if entity @p[tag=item_set_bought,tag=player_input_ui] run item replace entity @s container.10 with minecraft:barrier[minecraft:custom_data={shop_item:1b},minecraft:custom_name={"text":"Divebomber - Class Locked","color":"red","italic":false},minecraft:lore=[[{"text":"Unavailable after selecting a class.","color":"dark_red","italic":false}]]] 1
 execute if entity @p[tag=item_set_bought,tag=player_input_ui] run item replace entity @s container.11 with minecraft:barrier[minecraft:custom_data={shop_item:1b},minecraft:custom_name={"text":"Windstrider - Class Locked","color":"red","italic":false},minecraft:lore=[[{"text":"Unavailable after selecting a class.","color":"dark_red","italic":false}]]] 1
@@ -58,3 +59,6 @@ execute if entity @p[tag=item_set_bought,tag=player_input_ui] run item replace e
 execute if entity @p[tag=item_set_bought,tag=player_input_ui] run item replace entity @s container.21 with minecraft:barrier[minecraft:custom_data={shop_item:1b},minecraft:custom_name={"text":"Standard - Class Locked","color":"red","italic":false},minecraft:lore=[[{"text":"Unavailable after selecting a class.","color":"dark_red","italic":false}]]] 1
 execute if entity @p[tag=item_set_bought,tag=player_input_ui] run item replace entity @s container.22 with minecraft:barrier[minecraft:custom_data={shop_item:1b},minecraft:custom_name={"text":"Premium - Class Locked","color":"red","italic":false},minecraft:lore=[[{"text":"Unavailable after selecting a class.","color":"dark_red","italic":false}]]] 1
 execute if entity @p[tag=item_set_bought,tag=player_input_ui] run item replace entity @s container.23 with minecraft:barrier[minecraft:custom_data={shop_item:1b},minecraft:custom_name={"text":"Nepo Baby - Class Locked","color":"red","italic":false},minecraft:lore=[[{"text":"Unavailable after selecting a class.","color":"dark_red","italic":false}]]] 1
+
+execute if entity @p[tag=item_set_bought,tag=player_input_ui] run item replace entity @s container.5 with minecraft:barrier[minecraft:custom_data={shop_item:1b},minecraft:custom_name={"text":"Last Shot - Class Locked","color":"red","italic":false},minecraft:lore=[[{"text":"Unavailable after selecting a class.","color":"dark_red","italic":false}]]] 1
+

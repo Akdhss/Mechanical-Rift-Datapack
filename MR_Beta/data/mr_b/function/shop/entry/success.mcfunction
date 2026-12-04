@@ -7,6 +7,9 @@ scoreboard players operation @s mr_shop_player_currency -= .cost mr_shop_cost
 execute if data storage mr_b:shop buy{kind:"ability"} run function mr_b:shop/entry/give_ability with storage mr_b:shop buy
 execute if data storage mr_b:shop buy{kind:"enchant"} run function mr_b:shop/entry/give_enchant with storage mr_b:shop buy
 
+# Unique ownership flags (set only after a successful grant)
+execute if data storage mr_b:shop buy{unique:"rendezvous"} run tag @s add has_rendezvous
+execute if data storage mr_b:shop buy{unique:"headhunter"} run tag @s add has_headhunter
 # ultimate-only
 execute if data storage mr_b:shop buy{kind:"ultimate"} run tag @s add has_ultimate
 
@@ -14,3 +17,4 @@ execute if data storage mr_b:shop buy{kind:"ultimate"} run tag @s add has_ultima
 $function $(hook) with storage mr_b:shop buy
 
 function mr_b:shop/reset_scores
+

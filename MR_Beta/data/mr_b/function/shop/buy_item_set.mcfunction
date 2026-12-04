@@ -17,4 +17,7 @@ execute as @s[tag=!item_set_bought] if score @s mr_shop_item_set matches 10 if s
 execute if entity @s[tag=failed_purchase] run return fail
 
 
+execute as @s[tag=!item_set_bought] if score @s mr_shop_item_set matches 11 if score @s mr_shop_player_currency matches ..849 run function mr_b:shop/insufficient_funds
+execute if entity @s[tag=failed_purchase] run return fail
+
 function mr_b:shop/buy_success

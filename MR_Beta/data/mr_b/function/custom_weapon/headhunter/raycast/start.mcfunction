@@ -4,6 +4,7 @@ scoreboard players reset @s mr_custom_weapon_headhunter_reload_time
 scoreboard players set @s mr_custom_weapon_headhunter_shot_delay 5
 tag @s add raycast_hh
 
+item modify entity @s weapon.mainhand {"type":"minecraft:set_components","components":{"!minecraft:charged_projectiles":{}}}
 #scoreboard players remove @s mr_custom_weapon_headhunter_ammo 1
 
 execute store result score .random global_random run random value 1..3
@@ -25,6 +26,7 @@ execute as @a[tag=raycast_hh] anchored eyes positioned ^ ^ ^ run function mr_b:c
 
 
 
+function mr_b:general/raycast/cleanup
 tag @e[tag=hh_hit] remove hh_hit
 tag @s remove raycast_hh
 
@@ -39,6 +41,7 @@ item replace entity @e[tag=trademark_death_spawn] armor.body with air
 tag @e[tag=trademark_death_spawn] remove trademark_death_spawn
 
 
+execute if entity @s[tag=!headhunter_user] run return fail
 execute unless score @s mr_custom_weapon_headhunter_ammo matches 4 unless score @s mr_custom_weapon_headhunter_ammo matches 0 run return fail
 playsound mr_b:custom_weapon/headhunter/hh_shot_self2 master @s ~ ~ ~ 2 1
 

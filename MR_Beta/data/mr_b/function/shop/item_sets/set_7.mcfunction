@@ -15,7 +15,7 @@ tag @s add frost_touch_user
 tag @s add hailstorm_user
 tag @s add has_ultimate
 tag @s add ultimate_ready
-give @s potion[potion_contents={custom_color:122836},custom_name=[{"text":"Frost Touch","italic":false}],max_stack_size=64,lore=[[{"text":"Use to send out a mist of icy wind."}]],rarity=epic,consumable={consume_seconds:1000000000,animation:bow,has_consume_particles:0b},custom_data={ability:true}] 4
+give @s potion[potion_contents={custom_color:122836},custom_name=[{"text":"Frost Touch","italic":false}],max_stack_size=64,lore=[[{"text":"Use to send out a mist of icy wind."}]],rarity=epic,consumable={consume_seconds:1000000000,animation:bow,has_consume_particles:0b},use_cooldown={seconds:1,cooldown_group:"minecraft:nondroppable"},custom_data={ability:true}] 4
 give @s potion[potion_contents={custom_color:1441913},custom_name=[{"text":"Domain Expansion - [ Hailstorm ]","italic":false}],use_cooldown={seconds:1,cooldown_group:nondroppable},max_stack_size=64,lore=[[{"text":"Use to expand the winter's domain unto the world."}]],rarity=epic,consumable={consume_seconds:1000000000,animation:bow,has_consume_particles:0b},minecraft:custom_data={ability:true}]
 
 give @s potion[max_stack_size=99,consumable={consume_seconds:.5,animation:"drink",sound:"item.totem.use"},potion_contents={potion:"minecraft:strong_healing",custom_effects:[{id:"minecraft:absorption",amplifier:1,duration:200,show_particles:0b,show_icon:0b},{id:"minecraft:speed",amplifier:1,duration:200,show_particles:0b,show_icon:0b}]},custom_name={"bold":true,"color":"dark_aqua","text":"Emergency Kit II"}] 1

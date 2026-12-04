@@ -1,4 +1,4 @@
-execute as @e[distance=..2.5] run damage @s 120 explosion
+execute as @e[team=rift_enemy,distance=..2.5] run damage @s 30 explosion
 
 
 
@@ -14,5 +14,12 @@ playsound minecraft:block.fire.extinguish master @a ~ ~ ~ 0.6 0.6
 playsound minecraft:block.stone.break master @a ~ ~ ~ 0.7 0.8
 playsound minecraft:entity.player.attack.knockback master @a ~ ~ ~ 0.5 0.7
 
+# Copy this Trademark marker's UUID
+scoreboard players operation *this uuid0 = @s uuid0
+scoreboard players operation *this uuid1 = @s uuid1
+scoreboard players operation *this uuid2 = @s uuid2
+scoreboard players operation *this uuid3 = @s uuid3
 
+# Kill only this Trademark's gold body
+kill @e[tag=trap_body,predicate=mr_b:find/match_id]
 kill @s

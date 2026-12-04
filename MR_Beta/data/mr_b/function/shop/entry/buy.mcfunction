@@ -8,6 +8,11 @@ execute unless data storage mr_b:shop buy run return run function mr_b:shop/entr
 function mr_b:shop/entry/check_class_lock
 execute if entity @s[tag=failed_purchase] run return fail
 
+# Unique entries: reject repeat purchases before charging or granting.
+execute if data storage mr_b:shop buy{unique:"rendezvous"} if entity @s[tag=has_rendezvous] run function mr_b:shop/entry/already_unique
+execute if data storage mr_b:shop buy{unique:"headhunter"} if entity @s[tag=has_headhunter] run function mr_b:shop/entry/already_unique
+execute if entity @s[tag=failed_purchase] run return fail
+
 # funds
 execute store result score .cost mr_shop_cost run data get storage mr_b:shop buy.cost
 execute if score @s mr_shop_player_currency < .cost mr_shop_cost run function mr_b:shop/insufficient_funds
@@ -18,3 +23,4 @@ execute if data storage mr_b:shop buy{kind:"ultimate"} if entity @s[tag=has_ulti
 execute if entity @s[tag=failed_purchase] run return fail
 
 function mr_b:shop/entry/success with storage mr_b:shop buy
+

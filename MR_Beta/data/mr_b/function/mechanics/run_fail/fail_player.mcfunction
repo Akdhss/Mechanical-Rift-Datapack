@@ -44,3 +44,5 @@ scoreboard players reset @s mr_player_count_deaths
 scoreboard players reset @s mr_shop_player_currency
 
 clear @s written_book[rarity=epic]
+scoreboard players reset @s mr_ability_trademark_count
+scoreboard players reset @s mr_ability_trademark_cd

@@ -67,3 +67,5 @@ execute as @e[nbt={Item:{components:{"minecraft:custom_data":{mob_drop:true}}}},
 clear @a written_book[rarity=epic]
 
 execute as @a[team=rift_party] at @s run playsound mr_b:system/run_clear
+scoreboard players reset @a mr_ability_trademark_count
+scoreboard players reset @a mr_ability_trademark_cd

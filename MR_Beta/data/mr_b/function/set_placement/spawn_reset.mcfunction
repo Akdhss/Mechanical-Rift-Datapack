@@ -48,3 +48,5 @@ tp @a[team=rift_party] @e[name=lobby_spawn,limit=1]
 
 
 clear @a written_book[rarity=epic]
+scoreboard players reset @a mr_ability_trademark_count
+scoreboard players reset @a mr_ability_trademark_cd

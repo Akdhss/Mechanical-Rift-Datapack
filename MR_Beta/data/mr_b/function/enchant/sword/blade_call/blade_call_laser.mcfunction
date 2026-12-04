@@ -13,9 +13,7 @@ tp @e[type=item_display,tag=!used] ~ ~ ~
 
 scoreboard players add .distance global_range 1
 
-
-
-execute if score .distance global_range matches ..300 positioned ^ ^ ^.25 rotated ~ ~ if block ~ ~ ~ #mr_b:raycast_pass run function mr_b:enchant/sword/blade_call/blade_call_laser
+execute if score .distance global_range matches ..300 if function mr_b:general/raycast/step positioned ^ ^ ^.25 run function mr_b:enchant/sword/blade_call/blade_call_laser
 tag @e remove fallen_dodge
 tag @e[type=item_display] add used
 

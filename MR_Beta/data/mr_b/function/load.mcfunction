@@ -30,6 +30,8 @@ scoreboard objectives add cam_y dummy
 scoreboard objectives add cam_z dummy
 
 scoreboard objectives add global_range dummy
+scoreboard objectives add global_ray dummy
+scoreboard players set .16 global_ray 16
 scoreboard objectives add global_random dummy
 scoreboard objectives add global_variable dummy
 
@@ -273,6 +275,7 @@ scoreboard objectives add mr_ability_eclipse_wind_up dummy
 scoreboard objectives add mr_ability_eclipse_cd dummy
 scoreboard objectives add mr_ability_rendezvous_delay dummy
 scoreboard objectives add mr_ability_rendezvous_cd dummy
+scoreboard objectives add mr_ability_rendezvous_wind_up dummy
 
 scoreboard objectives add mr_throwable_grenade_link dummy
 scoreboard objectives add mr_throwable_impact_cd dummy
@@ -284,10 +287,19 @@ scoreboard objectives add mr_custom_weapon_headhunter_ammo dummy
 scoreboard objectives add mr_custom_weapon_headhunter_reload_time dummy
 scoreboard objectives add mr_custom_weapon_headhunter_shot_delay dummy
 
+# Tour de Force
+scoreboard objectives add mr_ability_tdf_kill minecraft.custom:minecraft.mob_kills
+scoreboard objectives add mr_tdf_kill_check minecraft.custom:minecraft.mob_kills
+scoreboard objectives add mr_tdf_ammo dummy
+scoreboard objectives add mr_tdf_shot_delay dummy
+scoreboard objectives add mr_tdf_scope dummy
+
 
 scoreboard objectives add mr_trap_arm_time dummy
 scoreboard objectives add mr_trap_wind_up dummy
 scoreboard objectives add mr_trap_placement_cooldown dummy
+scoreboard objectives add mr_ability_trademark_cd dummy
+scoreboard objectives add mr_ability_trademark_count dummy
 scoreboard objectives add mr_trap_claymore_link dummy
 
 

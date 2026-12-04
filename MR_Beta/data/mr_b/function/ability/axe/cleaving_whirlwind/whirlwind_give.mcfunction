@@ -1,4 +1,4 @@
-give @s potion[potion_contents={custom_color:14729117},custom_name=[{"text":"Cleaving Whirlwind","italic":false}],max_stack_size=64,lore=[[{"text":"Use to rush forward, cleaving everything."}]],rarity=epic,consumable={consume_seconds:1000000000,animation:bow,has_consume_particles:0b},custom_data={ability:true}]
+give @s potion[potion_contents={custom_color:14729117},custom_name=[{"text":"Cleaving Whirlwind","italic":false}],max_stack_size=64,lore=[[{"text":"Use to rush forward, cleaving everything."}]],rarity=epic,consumable={consume_seconds:1000000000,animation:bow,has_consume_particles:0b},use_cooldown={seconds:1,cooldown_group:"minecraft:nondroppable"},custom_data={ability:true}]
 scoreboard players reset @s mr_ability_whirlwind_kill
 tellraw @s ["",{text:"-- ",color:"dark_gray"},{text:"Whirlwind Recovered",color:"gray"},{text:" --",color:"dark_gray"}]
 

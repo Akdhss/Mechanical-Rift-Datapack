@@ -17,7 +17,9 @@ execute if entity @s[tag=silenced] run return fail
 
 
 
-execute at @s[tag=trademark_death_spawn] unless entity @e[distance=..0.1,limit=1,tag=death_effect_check] run summon marker ~ ~ ~ {CustomName:"trademark",Tags:["trap_winding","delayed_trap","trap","trap_activated"]}
+execute at @s[tag=trademark_death_spawn] unless entity @e[distance=..0.1,limit=1,tag=death_effect_check] run summon marker ~ ~ ~ {CustomName:"trademark",Tags:["trap_winding","delayed_trap","trap","trap_activated","trademark_death_new"]}
+execute as @e[tag=trademark_death_new,distance=..0.1] at @s run scoreboard players set @s mr_trap_wind_up -40
+execute as @e[tag=trademark_death_new,distance=..0.1] at @s run function mr_b:ability/trap/trademark/body_create
 
 
 

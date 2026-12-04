@@ -11,6 +11,7 @@ execute if score @s shop_page_extra matches 1 if items entity @s player.cursor *
 execute if score @s shop_page_extra matches 1 if items entity @s player.cursor *[minecraft:custom_data~{btn_id:8}] run trigger mr_shop_book_index set 54
 execute if score @s shop_page_extra matches 1 if items entity @s player.cursor *[minecraft:custom_data~{btn_id:9}] run trigger mr_shop_book_index set 72
 execute if score @s shop_page_extra matches 1 if items entity @s player.cursor *[minecraft:custom_data~{btn_id:10}] run trigger mr_shop_book_index set 73
+execute if score @s shop_page_extra matches 1 if items entity @s player.cursor *[minecraft:custom_data~{btn_id:11}] run trigger mr_shop_book_index set 89
 
 # Defensive abilities
 execute if score @s shop_page_extra matches 2 if items entity @s player.cursor *[minecraft:custom_data~{btn_id:1}] run trigger mr_shop_book_index set 21
@@ -26,7 +27,9 @@ execute if score @s shop_page_extra matches 3 if items entity @s player.cursor *
 execute if score @s shop_page_extra matches 3 if items entity @s player.cursor *[minecraft:custom_data~{btn_id:4}] run trigger mr_shop_book_index set 80
 execute if score @s shop_page_extra matches 3 if items entity @s player.cursor *[minecraft:custom_data~{btn_id:5}] run trigger mr_shop_book_index set 81
 execute if score @s shop_page_extra matches 3 if items entity @s player.cursor *[minecraft:custom_data~{btn_id:6}] run trigger mr_shop_book_index set 88
+execute if score @s shop_page_extra matches 3 if items entity @s player.cursor *[minecraft:custom_data~{btn_id:7}] run trigger mr_shop_book_index set 91
 
 # Mobility abilities
 execute if score @s shop_page_extra matches 4 if items entity @s player.cursor *[minecraft:custom_data~{btn_id:1}] run trigger mr_shop_book_index set 23
 execute if score @s shop_page_extra matches 4 if items entity @s player.cursor *[minecraft:custom_data~{btn_id:2}] run trigger mr_shop_book_index set 25
+execute if score @s shop_page_extra matches 4 if items entity @s player.cursor *[minecraft:custom_data~{btn_id:3}] run trigger mr_shop_book_index set 92

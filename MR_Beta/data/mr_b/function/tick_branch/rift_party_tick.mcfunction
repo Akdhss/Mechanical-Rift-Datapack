@@ -1,3 +1,4 @@
+# warn-off-file target-selector-no-dimension
 # warn-off-file target-selector-no-type
 # warn-off-file execute-group
 
@@ -106,9 +107,6 @@ execute if entity @e[tag=run_ongoing] if entity @e[tag=wave_mob] run bossbar set
 
 
 
-execute as @e[predicate=mr_b:item_nondroppable,type=item] at @s on origin run data modify entity @e[sort=nearest,limit=1,predicate=mr_b:item_nondroppable,type=item] Owner set from entity @s UUID
-execute as @e[predicate=mr_b:item_nondroppable,type=item] run data modify entity @s PickupDelay set value 0s
-execute as @e[predicate=mr_b:item_nondroppable,type=item] at @s on origin run tp @e[sort=nearest,limit=1,type=item] @s
 
 
 
@@ -129,7 +127,6 @@ execute unless entity @e[name=player_spawn] run clear @s nether_star[custom_name
 
 execute if entity @e[tag=wave_starting] as @e[type=item] at @s on origin run data modify entity @e[sort=nearest,limit=1,type=item] Owner set from entity @s UUID
 execute if entity @e[tag=wave_starting] as @e[type=item] run data modify entity @s PickupDelay set value 0s
-execute if entity @e[tag=wave_starting] as @e[type=item] at @s on origin run tp @e[sort=nearest,limit=1,type=item] @s
 
 execute if entity @s[team=rift_party,tag=ultimate_active] run function mr_b:general/ability/ultimate_active
 execute if entity @s[team=rift_party,tag=ultimate_ready] run function mr_b:general/ability/ultimate_active
@@ -196,12 +193,19 @@ execute if score @s mr_ability_sanc_cd_ability matches ..0 run scoreboard player
 execute if entity @s[tag=sanc_user] if score @s mr_ability_sanc_cd matches 1.. run scoreboard players remove @s mr_ability_sanc_cd 1
 execute if entity @s[tag=sanc_user] if score @s mr_ability_sanc_cd matches ..0 run function mr_b:ability/sword/sanctuary/sanc_refresh
 
+# Last Shot: Trademark charge regeneration (one charge every 500 ticks)
+execute if entity @s[tag=trademark_user] if score @s mr_ability_trademark_count matches 1.. if score @s mr_ability_trademark_cd matches 1.. run scoreboard players remove @s mr_ability_trademark_cd 1
+execute if entity @s[tag=trademark_user] if score @s mr_ability_trademark_count matches 1.. if score @s mr_ability_trademark_cd matches ..0 run function mr_b:ability/trap/trademark/refresh
+
 execute if score @s mr_ability_whirlwind_cd matches 1.. run scoreboard players remove @s mr_ability_whirlwind_cd 1
 execute if score @s mr_ability_whirlwind_cd matches 1.. at @s as @n[distance=..4.5,tag=!mr_ratio_target,team=rift_enemy,limit=999] run function mr_b:ability/axe/cleaving_whirlwind/whirlwind_push
 execute if score @s mr_ability_whirlwind_cd matches 1.. at @s run particle cloud ~ ~1 ~ .4 .3 .4 0 10 force
 execute if score @s mr_ability_whirlwind_cd matches 0 run scoreboard players reset @s mr_ability_whirlwind_cd
 execute if entity @s[tag=whirlwind_user] at @s if score @s mr_ability_whirlwind_kill matches 10.. run function mr_b:ability/axe/cleaving_whirlwind/whirlwind_give
 execute if entity @s[tag=blunt_cut_user] if score @s mr_ability_blunt_kill matches 20.. run function mr_b:ability/axe/blunt_cut/blunt_cut_give
+
+execute if entity @s[tag=tour_de_force_user] if score @s mr_ability_tdf_kill matches 30.. run function mr_b:ability/crossbow/tour_de_force/give
+execute if entity @s[tag=tour_de_force_user] run function mr_b:ability/crossbow/tour_de_force/tick
 
 execute if entity @s[tag=double_tap_user] if score @s mr_ability_double_tap_kill matches 15.. run function mr_b:ability/shield/double_tap/double_tap_give
 execute if entity @s[tag=double_tap_active] if score @s mr_ability_double_tap_kill matches 1.. run function mr_b:ability/shield/double_tap/shield/kill_create
@@ -289,9 +293,10 @@ scoreboard players operation *this uuid1 = @s uuid1
 scoreboard players operation *this uuid2 = @s uuid2
 scoreboard players operation *this uuid3 = @s uuid3
 
-execute if items entity @s weapon.* minecraft:written_book[use_cooldown={seconds:1,cooldown_group:nondroppable}] unless entity @e[type=minecraft:chest_minecart,tag=menu_cart,predicate=mr_b:find/match_id] at @s run function mr_b:ui/shop/summon
+execute if items entity @s weapon.* minecraft:written_book[use_cooldown={seconds:1,cooldown_group:nondroppable}] unless entity @e[tag=menu_cart,predicate=mr_b:find/match_id,distance=0..,type=minecraft:chest_minecart] at @s run function mr_b:ui/shop/summon
 
-execute unless items entity @s weapon.* minecraft:written_book[use_cooldown={seconds:1,cooldown_group:nondroppable}] run kill @e[type=minecraft:chest_minecart,tag=menu_cart,predicate=mr_b:find/match_id]
+execute unless items entity @s weapon.* minecraft:written_book[use_cooldown={seconds:1,cooldown_group:nondroppable}] run kill @e[tag=menu_cart,predicate=mr_b:find/match_id,type=minecraft:chest_minecart]
+
 
 
 execute if score @s mr_custom_weapon_headhunter_ammo matches ..7 if items entity @s weapon.mainhand *[custom_data~{weapon:headhunter}] run scoreboard players add @s mr_custom_weapon_headhunter_reload_time 1
@@ -300,9 +305,24 @@ execute if score @s mr_custom_weapon_headhunter_reload_time matches 100.. run sc
 execute if score @s mr_custom_weapon_headhunter_reload_time matches 100.. run scoreboard players reset @s mr_custom_weapon_headhunter_reload_time
 
 execute if score @s mr_custom_weapon_headhunter_shot_delay matches 1.. run scoreboard players remove @s mr_custom_weapon_headhunter_shot_delay 1
+execute if items entity @s weapon.mainhand *[custom_data~{weapon:headhunter}] run title @s actionbar [{text:"[ ",color:"gray"},{score:{name:"@s",objective:"mr_custom_weapon_headhunter_ammo"},color:"gold"},{text:" / 8 ]",color:"gray"}]
+
+execute if score @s mr_custom_weapon_headhunter_shot_delay matches ..0 if score @s mr_custom_weapon_headhunter_ammo matches 1.. if items entity @s weapon.mainhand *[custom_data~{weapon:headhunter}] run item modify entity @s weapon.mainhand {"type":"minecraft:set_components","components":{"minecraft:charged_projectiles":[{"id":"minecraft:arrow","count":1}]}}
 
 execute if score @s mr_ability_rendezvous_delay matches 1.. run scoreboard players remove @s mr_ability_rendezvous_delay 1
 execute if score @s mr_ability_rendezvous_cd matches 1.. run scoreboard players remove @s mr_ability_rendezvous_cd 1
 execute if score @s mr_ability_rendezvous_cd matches 1 run function mr_b:ability/spear/rendezvous/refresh
+execute if score @s mr_ability_rendezvous_wind_up matches 1.. run scoreboard players remove @s mr_ability_rendezvous_wind_up 1
+execute if score @s mr_ability_rendezvous_wind_up matches ..0 run function mr_b:ability/spear/rendezvous/switch
+
+execute if score @s mr_ability_rendezvous_cd matches ..0 if entity @n[tag=anchor_tp,distance=5.1..,predicate=mr_b:find/match_id] run posteffect remove @s mr_b:skill/golden_edge
+execute if score @s mr_ability_rendezvous_cd matches ..0 if entity @n[tag=anchor_tp,distance=..5,predicate=mr_b:find/match_id] run posteffect add @s mr_b:skill/golden_edge
+execute if score @s mr_ability_rendezvous_cd matches ..0 unless entity @n[tag=anchor_tp,predicate=mr_b:find/match_id] run posteffect remove @s mr_b:skill/golden_edge
+execute if score @s mr_ability_rendezvous_cd matches 1.. run posteffect remove @s mr_b:skill/golden_edge
+
 
 execute if entity @e[tag=anchor_body,predicate=mr_b:find/match_id] as @e[tag=anchor_body,predicate=mr_b:find/match_id] at @s run function mr_b:ability/spear/rendezvous/tick
+
+execute if entity @s[tag=anchor_1_online,tag=anchor_2_online] if score @s mr_ability_rendezvous_cd matches ..0 run function mr_b:ability/spear/rendezvous/range
+
+

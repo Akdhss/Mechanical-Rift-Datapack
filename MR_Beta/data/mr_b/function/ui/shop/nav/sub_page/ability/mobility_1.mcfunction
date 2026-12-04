@@ -15,8 +15,11 @@ item replace entity @s container.24 with minecraft:black_stained_glass_pane[mine
 item replace entity @s container.1 with minecraft:potion[minecraft:potion_contents={custom_color:16770196},minecraft:lore=[[{"text":"[1x] Costs 125 Nitronic","italic":false}],[{"text":"Quickly jump up and slam down, dealing a shockwave upon landing that deals massive damage to enemies whilst restoring the user's health and hunger.","italic":false}]],minecraft:custom_name={"text":"Descension","italic":false,"color":"yellow","bold":true},minecraft:rarity=epic,minecraft:custom_data={shop_item:1b,btn_id:1,btn_tag:ability}] 1
 item replace entity @s container.2 with minecraft:potion[minecraft:potion_contents={custom_color:9078660},minecraft:lore=[[{"text":"[1x] Costs 75 Nitronic","italic":false}],[{"text":"Quickly move in the direction you are moving at.","italic":false}]],minecraft:custom_name={"text":"Guiding Wind","italic":false,"color":"yellow","bold":true},minecraft:rarity=epic,minecraft:custom_data={shop_item:1b,btn_id:2,btn_tag:ability}] 1
 
+item replace entity @s container.3 with minecraft:potion[minecraft:potion_contents={custom_color:16046141},minecraft:lore=[[{"text":"[1x] Costs 175 Nitronic","italic":false}],[{"text":"Unique ability. Deploy an anchor and teleport back to its location.","italic":false}],[{"text":"Only one copy may be owned.","color":"gold","italic":false}]],minecraft:custom_name={"text":"Rendezvous","italic":false,"color":"yellow","bold":true},minecraft:rarity=epic,minecraft:custom_data={shop_item:1b,btn_id:3,btn_tag:ability}] 1
+
+
 # Magenta panes clear unused item slots when changing pages.
-item replace entity @s container.3 with minecraft:magenta_stained_glass_pane[minecraft:custom_data={shop_item:1b},tooltip_display={hide_tooltip:true}] 1
+
 item replace entity @s container.4 with minecraft:magenta_stained_glass_pane[minecraft:custom_data={shop_item:1b},tooltip_display={hide_tooltip:true}] 1
 item replace entity @s container.5 with minecraft:magenta_stained_glass_pane[minecraft:custom_data={shop_item:1b},tooltip_display={hide_tooltip:true}] 1
 item replace entity @s container.10 with minecraft:magenta_stained_glass_pane[minecraft:custom_data={shop_item:1b},tooltip_display={hide_tooltip:true}] 1
@@ -32,3 +35,4 @@ item replace entity @s container.23 with minecraft:magenta_stained_glass_pane[mi
 
 execute if entity @p[tag=item_set_bought,tag=!class_freemix,tag=player_input_ui] run item replace entity @s container.1 with minecraft:barrier[minecraft:custom_data={shop_item:1b},minecraft:custom_name={"text":"Descension - Class Locked","color":"red","italic":false},minecraft:lore=[[{"text":"Unavailable after selecting a class.","color":"dark_red","italic":false}]]] 1
 execute if entity @p[tag=item_set_bought,tag=!class_freemix,tag=player_input_ui] run item replace entity @s container.2 with minecraft:barrier[minecraft:custom_data={shop_item:1b},minecraft:custom_name={"text":"Guiding Wind - Class Locked","color":"red","italic":false},minecraft:lore=[[{"text":"Unavailable after selecting a class.","color":"dark_red","italic":false}]]] 1
+execute if entity @p[tag=item_set_bought,tag=!class_freemix,tag=player_input_ui] run item replace entity @s container.3 with minecraft:barrier[minecraft:custom_data={shop_item:1b},minecraft:custom_name={"text":"Rendezvous - Class Locked","color":"red","italic":false},minecraft:lore=[[{"text":"Unavailable after selecting a class.","color":"dark_red","italic":false}]]] 1

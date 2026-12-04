@@ -20,9 +20,11 @@ item replace entity @s container.4 with minecraft:potion[minecraft:potion_conten
 item replace entity @s container.5 with minecraft:potion[minecraft:potion_contents={custom_color:40066},minecraft:lore=[[{"text":"[1x] Costs 125 Nitronic","italic":false}],[{"text":"Use to throw a snare grenade the forcefully binds enemies within a sizable range.","italic":false}]],minecraft:custom_name={"text":"Snare","italic":false,"color":"green","bold":true},minecraft:rarity=epic,minecraft:custom_data={shop_item:1b,btn_id:4,btn_tag:ability}] 1
 item replace entity @s container.10 with minecraft:potion[minecraft:potion_contents={custom_color:16759418},minecraft:lore=[[{"text":"[1x] Costs 150 Nitronic","italic":false}],[{"text":"Use to throw a device that pulses after a couple seconds to stun nearby entities. Expires on the third pulse.","italic":false}]],minecraft:custom_name={"text":"Impulse","italic":false,"color":"green","bold":true},minecraft:rarity=epic,minecraft:custom_data={shop_item:1b,btn_id:5,btn_tag:ability}] 1
 
+item replace entity @s container.11 with minecraft:potion[minecraft:potion_contents={custom_color:7929856},minecraft:lore=[[{"text":"[1x] Costs 125 Nitronic","italic":false}],[{"text":"Unique trap deployment. Arms like the other traps, then marks and detonates nearby enemies.","italic":false}]],minecraft:custom_name={"text":"Trademark","italic":false,"color":"green","bold":true},minecraft:rarity=epic,minecraft:custom_data={shop_item:1b,btn_id:7,btn_tag:ability}] 1
+
+
 # Magenta panes clear unused item slots when changing pages.
 
-item replace entity @s container.11 with minecraft:magenta_stained_glass_pane[minecraft:custom_data={shop_item:1b},tooltip_display={hide_tooltip:true}] 1
 item replace entity @s container.12 with minecraft:magenta_stained_glass_pane[minecraft:custom_data={shop_item:1b},tooltip_display={hide_tooltip:true}] 1
 item replace entity @s container.13 with minecraft:magenta_stained_glass_pane[minecraft:custom_data={shop_item:1b},tooltip_display={hide_tooltip:true}] 1
 item replace entity @s container.14 with minecraft:magenta_stained_glass_pane[minecraft:custom_data={shop_item:1b},tooltip_display={hide_tooltip:true}] 1
@@ -33,3 +35,4 @@ item replace entity @s container.22 with minecraft:magenta_stained_glass_pane[mi
 item replace entity @s container.23 with minecraft:magenta_stained_glass_pane[minecraft:custom_data={shop_item:1b},tooltip_display={hide_tooltip:true}] 1
 execute if entity @p[tag=item_set_bought,tag=!class_freemix,tag=player_input_ui] run item replace entity @s container.1 with minecraft:barrier[minecraft:custom_data={shop_item:1b},minecraft:custom_name={"text":"Eclipse - Class Locked","color":"red","italic":false},minecraft:lore=[[{"text":"Unavailable after selecting a class.","color":"dark_red","italic":false}]]] 1
 execute if entity @p[tag=item_set_bought,tag=!class_freemix,tag=player_input_ui] run item replace entity @s container.4 with minecraft:barrier[minecraft:custom_data={shop_item:1b},minecraft:custom_name={"text":"Frost Touch - Class Locked","color":"red","italic":false},minecraft:lore=[[{"text":"Unavailable after selecting a class.","color":"dark_red","italic":false}]]] 1
+execute if entity @p[tag=item_set_bought,tag=!class_freemix,tag=player_input_ui] run item replace entity @s container.11 with minecraft:barrier[minecraft:custom_data={shop_item:1b},minecraft:custom_name={"text":"Trademark - Class Locked","color":"red","italic":false},minecraft:lore=[[{"text":"Unavailable after selecting a class.","color":"dark_red","italic":false}]]] 1

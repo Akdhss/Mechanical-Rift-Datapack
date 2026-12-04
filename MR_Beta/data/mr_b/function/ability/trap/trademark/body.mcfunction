@@ -1,3 +1,6 @@
-execute if entity @s[tag=armed_trap] run particle dust{color:[0.5,0,0],scale:.7} ~ ~0.1 ~ 0.01 0.02 0.01 0.01 3 force
-particle dust{color:[0.3,0.3,0.3],scale:0.4} ~ ~0.05 ~ 0.15 0.02 0.15 0.01 3 force
-particle smoke ~ ~0.05 ~ 0.1 0.02 0.1 0.005 2 normal
+scoreboard players operation *this uuid0 = @s uuid0
+scoreboard players operation *this uuid1 = @s uuid1
+scoreboard players operation *this uuid2 = @s uuid2
+scoreboard players operation *this uuid3 = @s uuid3
+
+execute if entity @s[tag=armed_trap] as @e[tag=trap_body,tag=!trademark_anchor,predicate=mr_b:find/match_id] at @s run tp @s ~ ~ ~ ~10 ~

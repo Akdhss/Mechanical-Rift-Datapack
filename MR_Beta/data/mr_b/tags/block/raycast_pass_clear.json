@@ -2,13 +2,13 @@
   "replace": false,
   "values": [
     "minecraft:air",
+    "minecraft:barrier",
     "minecraft:void_air",
     "minecraft:cave_air",
     "minecraft:water",
     "minecraft:lava",
     "minecraft:short_grass",
     "#minecraft:small_flowers",
-    "#minecraft:small_dripleaf_placeable",
     "minecraft:fern",
     "minecraft:fire",
     "minecraft:tall_grass",
@@ -37,6 +37,20 @@
     "minecraft:torch",
     "minecraft:soul_torch",
     "minecraft:redstone_torch",
-    "minecraft:glow_lichen"
+    "minecraft:iron_chain",
+    "minecraft:oak_pressure_plate",
+    "minecraft:stone_pressure_plate",
+    "minecraft:glow_lichen",
+    "minecraft:oak_trapdoor",
+    "minecraft:iron_trapdoor",
+    "minecraft:pale_oak_trapdoor",
+    "minecraft:dark_oak_trapdoor",
+    "minecraft:spruce_trapdoor",
+    "minecraft:spruce_pressure_plate",
+    "minecraft:campfire",
+    "minecraft:leaf_litter",
+    "minecraft:ladder",
+    "minecraft:bush",
+    "minecraft:tall_dry_grass"
   ]
 }

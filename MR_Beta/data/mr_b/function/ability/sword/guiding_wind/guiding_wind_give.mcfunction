@@ -1,4 +1,4 @@
-give @s potion[potion_contents={custom_color:9078660},custom_name=[{"text":"Guiding Wind","italic":false}],max_stack_size=64,lore=[[{"text":"Use to harness the wind's guidance."}]],rarity=epic,consumable={consume_seconds:1000000000,animation:bow,has_consume_particles:0b},custom_data={ability:true}]
+give @s potion[potion_contents={custom_color:9078660},custom_name=[{"text":"Guiding Wind","italic":false}],max_stack_size=64,lore=[[{"text":"Use to harness the wind's guidance."}]],rarity=epic,consumable={consume_seconds:1000000000,animation:bow,has_consume_particles:0b},use_cooldown={seconds:1,cooldown_group:"minecraft:nondroppable"},custom_data={ability:true}]
 
 scoreboard players remove @s mr_ability_guide_kill 15
 

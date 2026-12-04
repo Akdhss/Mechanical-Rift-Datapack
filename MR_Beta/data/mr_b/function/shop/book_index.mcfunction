@@ -80,6 +80,9 @@ execute if score @s mr_shop_book_index matches 81 run scoreboard players set @s 
 execute if score @s mr_shop_book_index matches 82 run scoreboard players set @s mr_shop_ability 21
 execute if score @s mr_shop_book_index matches 83 run scoreboard players set @s mr_shop_ability 22
 execute if score @s mr_shop_book_index matches 88 run scoreboard players set @s mr_shop_ability 23
+execute if score @s mr_shop_book_index matches 89 run scoreboard players set @s mr_shop_ability 24
+execute if score @s mr_shop_book_index matches 91 run scoreboard players set @s mr_shop_ability 25
+execute if score @s mr_shop_book_index matches 92 run scoreboard players set @s mr_shop_ability 26
 
 #consumable
 execute if score @s mr_shop_book_index matches 1 run scoreboard players set @s mr_shop_item 1
@@ -104,6 +107,11 @@ execute if score @s mr_shop_book_index matches 52 run scoreboard players set @s 
 execute if score @s mr_shop_book_index matches 100 run scoreboard players set @s mr_shop_item_set 10
 
 
+
+
+execute if score @s mr_shop_book_index matches 90 run scoreboard players set @s mr_shop_item 16
+
+execute if score @s mr_shop_book_index matches 101 run scoreboard players set @s mr_shop_item_set 11
 
 execute if score @s mr_shop_item matches 1.. run function mr_b:shop/buy_item
 execute if score @s mr_shop_enchant matches 1.. run function mr_b:shop/buy_enchant

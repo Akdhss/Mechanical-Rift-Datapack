@@ -3,7 +3,7 @@
 # warn-off-file target-selector-no-type
 
 
-
+scoreboard players reset @s mr_ability_rendezvous_wind_up
 
 scoreboard players operation *this uuid0 = @s uuid0
 scoreboard players operation *this uuid1 = @s uuid1

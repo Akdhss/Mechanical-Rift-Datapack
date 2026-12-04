@@ -1,9 +1,10 @@
+# warn-off-file execute-group
 ## Called from tf_raycast:raycast upon any targets whose hitbox collides with the raycast
 
 #### What you do to the target is up to you
-item replace entity @s armor.body with stone_button[enchantments={"mr_b:enemy/death_check":1},equippable={slot:body}]
-function mr_b:enemy_wave/enemy/death_effect/check
-tag @s add trademark_death_spawn
+execute if entity @p[tag=raycast_hh,tag=headhunter_user] run item replace entity @s armor.body with stone_button[enchantments={"mr_b:enemy/death_check":1},equippable={slot:body}]
+execute if entity @p[tag=raycast_hh,tag=headhunter_user] run function mr_b:enemy_wave/enemy/death_effect/check
+execute if entity @p[tag=raycast_hh,tag=headhunter_user] run tag @s add trademark_death_spawn
 
 execute if entity @s[tag=hh_hit] run return fail
 tag @s add hh_hit
@@ -22,7 +23,7 @@ particle crit ~ ~ ~ 0 0 0 0 5
 
 
 
-
+execute if entity @p[tag=raycast_hh,tag=!headhunter_user] run return fail
 execute unless score @p[tag=raycast_hh] mr_custom_weapon_headhunter_ammo matches 5 unless score @p[tag=raycast_hh] mr_custom_weapon_headhunter_ammo matches 1 run return fail
 
 damage @s 30 mr_b:true by @a[tag=raycast_hh,limit=1]

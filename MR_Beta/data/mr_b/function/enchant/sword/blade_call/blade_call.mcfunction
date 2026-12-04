@@ -33,7 +33,7 @@ execute at @s anchored eyes run function mr_b:enchant/sword/blade_call/blade_cal
 
 execute as @a[tag=raycast_blade_call] anchored eyes positioned ^ ^ ^ run function mr_b:enchant/sword/blade_call/blade_call_laser
 
-
+function mr_b:general/raycast/cleanup
 
 execute if score @s mr_enchant_blade_call_kill matches 1.. run function mr_b:enchant/sword/blade_call/blade_call_refresh
 execute as @s[scores={mr_enchant_blade_call_count=0}] run title @s actionbar ["",{text:"--",color:"#B87D00"},{text:"|",color:"black"},{text:"⬛",color:"dark_gray"},{text:"⬛",color:"dark_gray"},{text:"⬛",color:"dark_gray"},{text:"⬛",color:"dark_gray"},{text:"⬛",color:"dark_gray"},{text:">",color:"black"}]

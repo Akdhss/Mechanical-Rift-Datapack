@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:slabs",
+    "#minecraft:stairs",
+    "#minecraft:doors",
+    "#minecraft:walls",
+    "#minecraft:wooden_shelves"
+  ]
+}

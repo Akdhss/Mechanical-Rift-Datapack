@@ -10,6 +10,16 @@
         }
       }
     },
+    "tdf_check": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": "{tdf_scope:true}"
+          }
+        }
+      }
+    },
     "menu": {
       "trigger": "minecraft:using_item",
       "conditions": {
@@ -27,6 +37,7 @@
   "requirements": [
     [
       "right_click_check",
+      "tdf_check",
       "menu"
     ]
   ],
