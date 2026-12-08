@@ -35,7 +35,10 @@ execute if score @e[name=player_spawn,limit=1,type=marker] mr_wave_dlc matches 1
 execute if score @e[name=player_spawn,limit=1,type=marker] mr_wave_dlc matches 2 run tellraw @a [{text:"DLC: ",bold:true,color:"gray"},{text:"Traitor",bold:true,color:"#06576b"}]
 
 tellraw @a [{text:"Players: ",bold:true,color:"gray"},{selector:"@a[team=rift_party,scores={ready_state=1}]"}]
+
+tellraw @a [{text:"Risk [ ",bold:true,color:"gray"},{"score":{"name":"@e[name=player_spawn,limit=1,type=marker]","objective":"mr_risk_score"},color:"dark_red"},{text:" ]",bold:true,color:"gray"},]
 tellraw @a {text:"",bold:true,color:"dark_green"}
+
 tellraw @a {text:"----------------------------------------",bold:true,color:"dark_green"}
 
 tag @e[name=player_spawn,limit=1,type=marker] add wave_starting

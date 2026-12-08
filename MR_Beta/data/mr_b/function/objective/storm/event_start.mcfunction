@@ -9,7 +9,9 @@ tag @s add obj_storm
 tag @s add objective_active_force
 
 execute as @a[team=rift_party] at @s run playsound mr_b:objective/storm/storm_start master @s
-bossbar set minecraft:obj_storm max 2400
+execute if score @s mr_player_misc_setting_4 matches 1 run bossbar set minecraft:obj_storm max 2400
+execute if score @s mr_player_misc_setting_4 matches 2 run bossbar set minecraft:obj_storm max 3000
+execute if score @s mr_player_misc_setting_4 matches 3 run bossbar set minecraft:obj_storm max 3600
 bossbar set minecraft:obj_storm players @a[team=rift_party] 
 
 tellraw @a[team=rift_party] {text:"------------------------------",bold:true,color:"gray"}

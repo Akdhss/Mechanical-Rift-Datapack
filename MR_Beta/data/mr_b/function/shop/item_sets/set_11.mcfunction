@@ -1,9 +1,9 @@
 title @s actionbar {text:"-- You have bought The Last Shot --",bold:true,color:"gold"}
 scoreboard players remove @s mr_shop_player_currency 850
-item replace entity @s armor.head with netherite_helmet[enchantments={protection:1,unbreaking:1}] 1
-item replace entity @s armor.chest with netherite_chestplate[enchantments={protection:1,unbreaking:1}] 1
-item replace entity @s armor.legs with netherite_leggings[enchantments={protection:1,unbreaking:1}] 1
-item replace entity @s armor.feet with netherite_boots[enchantments={protection:1,unbreaking:1}] 1
+item replace entity @s armor.head with netherite_helmet[trim={pattern:spire,material:resin},enchantments={unbreaking:1}] 1
+item replace entity @s armor.chest with netherite_chestplate[trim={pattern:shaper,material:copper},enchantments={unbreaking:1}] 1
+item replace entity @s armor.legs with netherite_leggings[trim={pattern:silence,material:resin},enchantments={unbreaking:1}] 1
+item replace entity @s armor.feet with netherite_boots[trim={pattern:rib,material:resin},enchantments={unbreaking:1}] 1
 scoreboard players set @s mr_custom_weapon_headhunter_ammo 8
 function mr_b:custom_weapon/headhunter/give
 function mr_b:ability/spear/rendezvous/give

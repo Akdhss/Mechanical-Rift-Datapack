@@ -20,15 +20,12 @@
         }
       }
     },
-    "menu": {
+    "vape": {
       "trigger": "minecraft:using_item",
       "conditions": {
         "item": {
-          "components": {
-            "minecraft:use_cooldown": {
-              "seconds": 1,
-              "cooldown_group": "menu_item"
-            }
+          "predicates": {
+            "minecraft:custom_data": "{mr_vape:1b}"
           }
         }
       }
@@ -38,7 +35,7 @@
     [
       "right_click_check",
       "tdf_check",
-      "menu"
+      "vape"
     ]
   ],
   "rewards": {

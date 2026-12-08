@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:add",
+  "inputs": [
+    {
+      "type": "minecraft:div",
+      "left": {
+        "type": "minecraft:storage",
+        "storage": "mr_b:timer",
+        "path": "current_ticks"
+      },
+      "right": 20.0
+    },
+    1.0
+  ]
+}

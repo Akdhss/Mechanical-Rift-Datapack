@@ -5,7 +5,9 @@ scoreboard players operation *this uuid1 = @s uuid1
 scoreboard players operation *this uuid2 = @s uuid2
 scoreboard players operation *this uuid3 = @s uuid3
 scoreboard players set @s mr_shop_player_currency 1000
-
+execute if score @s mr_relic_money matches 1 run scoreboard players add @s mr_shop_player_currency 150
+execute if score @s mr_relic_money matches 2 run scoreboard players add @s mr_shop_player_currency 300
+execute if score @s mr_relic_money matches 3 run scoreboard players add @s mr_shop_player_currency 450
 
 execute at @s if entity @s[tag=enchant_upgrade_active] run function mr_b:shop/enchant/upgrade_enchant/enchant_cleanse
 
@@ -14,6 +16,9 @@ attribute @s knockback_resistance base reset
 
 
 clear @s
+
+execute if entity @e[name=player_spawn,tag=vape_enabled,tag=wave_starting] run give @s minecraft:heavy_core[food={can_always_eat:1b,nutrition:1,saturation:1},custom_data={mr_vape:1b},custom_name=[{text:"Oxygen Canister",italic:false,color:"light_purple",bold:true}],lore=[{text:"Right-click periodically to maintain your oxygen levels.",italic:false,color:"gray"}],use_cooldown={seconds:1,cooldown_group:"nondroppable"},attribute_modifiers=[{type:entity_interaction_range,amount:0,operation:add_multiplied_total,id:"1796671309510"}],tooltip_display={hidden_components:[attribute_modifiers]},consumable={consume_seconds:1000000000,animation:bow,has_consume_particles:0b}] 1
+
 
 advancement grant @s only mr_b:inventory_check
 

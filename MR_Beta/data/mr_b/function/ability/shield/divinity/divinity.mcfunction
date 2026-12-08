@@ -18,5 +18,5 @@ attribute @s minecraft:jump_strength base reset
 
 tag @s remove divine
 
-scoreboard objectives modify mr_enchant_lily_time displayname "Respawn Timer"
-scoreboard objectives setdisplay sidebar.team.green mr_enchant_lily_time
+scoreboard objectives modify mr_enchant_lily_time_display displayname "Respawn Timer"
+scoreboard objectives setdisplay sidebar.team.green mr_enchant_lily_time_display

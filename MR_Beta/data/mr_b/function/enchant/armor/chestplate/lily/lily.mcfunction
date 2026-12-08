@@ -12,5 +12,5 @@ tag @s add lily_used
 tellraw @a ["",{text:"[",bold:true,color:"dark_green"},{selector:"@s",bold:true},{text:"] ",bold:true,color:"dark_green"},{text:"\"I'm not done yet...\"",bold:true,color:"blue"}]
 scoreboard players set @s mr_enchant_lily_time 400
 
-scoreboard objectives modify mr_enchant_lily_time displayname "Respawn Timer"
-scoreboard objectives setdisplay sidebar.team.green mr_enchant_lily_time
+scoreboard objectives modify mr_enchant_lily_time_display displayname "Respawn Timer"
+scoreboard objectives setdisplay sidebar.team.green mr_enchant_lily_time_display

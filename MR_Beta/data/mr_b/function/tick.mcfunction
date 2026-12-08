@@ -4,6 +4,7 @@
 
 kill @e[distance=0..,type=area_effect_cloud]
 function mr_b:ui/lobby/tick
+function mr_b:mechanics/party_autostart_tick
 kill @e[nbt={inGround:1b},tag=!ricochet_arrow,distance=0..,type=minecraft:arrow]
 execute as @e[tag=!checked,distance=0..,type=arrow] run function mr_b:tick_branch/projectile/kill
 execute as @e[tag=!checked,distance=0..,type=small_fireball] run function mr_b:tick_branch/projectile/kill
@@ -108,9 +109,7 @@ execute as @a[tag=traitor] if score @s player_death matches 1.. run function mr_
 
 execute store result bossbar boss_bar value run data get entity @e[tag=boss,tag=!boss_invulnerable,limit=1,distance=0..] Health
 execute if entity @e[tag=captain,distance=0..] run bossbar set boss_bar name [{"text":"The Captain: "},{"score":{"name":"@e[tag=boss,limit=1,tag=!boss_invulnerable,distance=0..]","objective":"mr_boss_hp"}},{"text":" HP"}]
-execute if entity @e[tag=fallen,tag=collapse_ready,distance=0..] run bossbar set boss_bar name [{"text":"The Fallen: "},{"score":{"name":"@e[tag=boss,limit=1,distance=0..]","objective":"mr_boss_hp"}},{"text":" HP"}]
-execute if entity @e[tag=fallen,tag=collapsing,distance=0..] run bossbar set boss_bar name [{"text":"The Fallen: "},{"score":{"name":"@e[tag=boss,limit=1,distance=0..]","objective":"mr_boss_hp"}},{"text":" HP"}]
-execute if entity @e[tag=fallen,tag=!collapse_ready,tag=!collapsing,distance=0..] run bossbar set boss_bar name [{"text":"[ Matt ]",color:aqua},{"text":" The 'Fallen' : ",color:white},{"score":{"name":"@e[tag=boss,limit=1,distance=0..]","objective":"mr_boss_hp"},color:white},{"text":" HP",color:white}]
+execute if entity @e[tag=fallen,distance=0..] run bossbar set boss_bar name [{"text":"The Fallen: "},{"score":{"name":"@e[tag=boss,limit=1,distance=0..]","objective":"mr_boss_hp"}},{"text":" HP"}]
 execute as @e[tag=boss,tag=!boss_invulnerable,limit=1,distance=0..] store result bossbar boss_bar max run attribute @s max_health get
 
 execute as @e[tag=boss,tag=!boss_invulnerable,distance=0..] store result score @s mr_boss_hp run data get entity @s Health
@@ -130,10 +129,19 @@ execute as @e[name=contingency,distance=0..] at @s run particle witch ~ ~.1 ~ .1
 
 
 execute as @a[team=!rift_party] if score @s mr_player_invite_queue matches -2147483648.. if score @s mr_player_invite_queue = @a[limit=1,team=rift_party] mr_player_invite_id run function mr_b:ui/lobby/action/party/invite_sent
+
+execute as @a[team=rift_party] if score @s mr_party_kick_target matches 1.. run function mr_b:ui/lobby/action/party/kick_select
+
+execute as @a[team=rift_party] if score @s mr_party_kick_vote matches 1..2 run function mr_b:ui/lobby/action/party/kick_vote
+
+function mr_b:ui/lobby/action/party/kick_tick
+
 execute as @a[team=!rift_party] if score @s mr_shop_book_index matches -50 run function mr_b:ui/lobby/action/party/accept_invite
 execute as @a[team=!rift_party] if score @s mr_shop_book_index matches -51 run function mr_b:ui/lobby/action/party/decline_invite
 execute as @a[tag=invitation_sent] run scoreboard players add @s mr_player_invite_expire 1
 execute as @a if score @s mr_player_invite_expire matches 200.. run function mr_b:ui/lobby/action/party/decline_invite
+
+
 
 
 execute as @e[tag=mr_projectile_body,distance=0..] run tag @s add throwable_in_air

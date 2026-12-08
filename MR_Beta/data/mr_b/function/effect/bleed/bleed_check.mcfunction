@@ -14,7 +14,8 @@ execute unless score @s mr_effect_bleed_stack matches 12.. run posteffect remove
 
 
 execute store result bossbar bleed_effect value run scoreboard players get @s mr_effect_bleed_time
-title @s actionbar [{text:"Bleed Stacks: ",bold:true,color:"red"},{text:"[ ",bold:true,color:"red"},{score:{name:"@s",objective:"mr_effect_bleed_stack"},color:"dark_red"},{text:"x ",bold:true,color:"dark_red"},{text:"]",bold:true,color:"red"}]
+
+execute unless score @e[name=player_spawn,type=marker,limit=1] mr_player_misc_setting_6 matches 1.. unless score @e[name=player_spawn,type=marker,limit=1] mr_player_misc_setting_7 matches 1.. run title @s actionbar [{text:"Bleed Stacks: ",bold:true,color:"red"},{text:"[ ",bold:true,color:"red"},{score:{name:"@s",objective:"mr_effect_bleed_stack"},color:"dark_red"},{text:"x ",bold:true,color:"dark_red"},{text:"]",bold:true,color:"red"}]
 
 execute at @s if score @s mr_effect_bleed_time matches 1.. if score @s mr_effect_bleed_freq matches 30.. if score @s mr_effect_bleed_stack matches 1.. run function mr_b:effect/bleed/bleed_success
 execute unless score @s mr_effect_bleed_stack matches 1.. run function mr_b:effect/bleed/bleed_expire

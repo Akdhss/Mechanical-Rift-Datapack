@@ -4,6 +4,9 @@
 execute if entity @s[team=!rift_enemy] run attribute @s minecraft:follow_range base set 9999999999
 
 execute if entity @s[team=!rift_enemy] run team join rift_enemy
+
+# Nullification: assign each wave enemy only once.
+execute if entity @e[name=player_spawn,type=marker,tag=run_ongoing,tag=silence_modifier_enabled] unless entity @s[tag=mr_silence_checked] run function mr_b:mechanics/modifiers/silence/assign
 execute if entity @s[type=magma_cube] run attribute @s movement_speed modifier add base_movement_speed 3 add_multiplied_base
 
 

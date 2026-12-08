@@ -38,5 +38,5 @@ scoreboard players operation @e[tag=newly_set] uuid3 = @s uuid3
 tag @s remove anchor_1_set
 tag @s remove anchor_2_set
 
-tag @e remove newly_set
+tag @e[tag=newly_set,predicate=mr_b:find/match_id] remove newly_set
 

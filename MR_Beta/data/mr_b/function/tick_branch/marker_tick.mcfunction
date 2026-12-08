@@ -2,13 +2,35 @@
 # warn-off-file execute-group
 execute at @s run tp @s ~ ~ ~ ~10 ~
 
+# Risk Contract initialization and score calculation.
+execute unless score @s mr_player_misc_setting_1 matches 0..1 run scoreboard players set @s mr_player_misc_setting_1 0
+execute unless score @s mr_player_misc_setting_2 matches 0..3 run scoreboard players set @s mr_player_misc_setting_2 0
+execute unless score @s mr_player_misc_setting_3 matches 0..2 run scoreboard players set @s mr_player_misc_setting_3 0
+execute unless score @s mr_player_misc_setting_4 matches 0..3 run scoreboard players set @s mr_player_misc_setting_4 0
+execute unless score @s mr_player_misc_setting_5 matches 0..3 run scoreboard players set @s mr_player_misc_setting_5 0
+execute unless score @s mr_player_misc_setting_6 matches 0..3 run scoreboard players set @s mr_player_misc_setting_6 0
+execute unless score @s mr_player_misc_setting_7 matches 0..3 run scoreboard players set @s mr_player_misc_setting_7 0
+execute unless score @s mr_player_misc_setting_8 matches 0..3 run scoreboard players set @s mr_player_misc_setting_8 0
+execute unless score @s mr_player_misc_setting_9 matches 0..3 run scoreboard players set @s mr_player_misc_setting_9 0
+execute unless score @s mr_player_misc_setting_10 matches 0..3 run scoreboard players set @s mr_player_misc_setting_10 0
+function mr_b:mechanics/risk/recalculate
+
+
 execute if entity @s[tag=newly_set_player_spawn] run function mr_b:set_placement/player_spawn_fix
 
 execute store result score @s mr_enemy_count if entity @n[limit=999,tag=wave_mob]
 execute store result score @s mr_player_count if entity @a[team=rift_party]
 bossbar set wave_progress name [{"text":"Enemies Left: ","bold":true,"color":"dark_red"},{"score":{"name":"@s","objective":"mr_enemy_count"}}]
 
+
 execute store result bossbar wave_delay value run scoreboard players get @s mr_wave_delay
+
+execute store result storage mr_b:timer current_ticks float 1.0 run scoreboard players get @s mr_wave_delay
+execute store result score @s mr_wave_delay_display run compute entity @s float mr_b:second_convert
+bossbar set wave_delay name [{"text":"Time until next wave: ","bold":true,"color":"#00DB9A"},{"score":{"name":"@s","objective":"mr_wave_delay_display"}},{"text":"s","bold":true,"color":"#00DB9A"}]
+
+
+
 execute if entity @s[tag=run_ongoing] run scoreboard players add @s mr_enemy_aggro_time 1
 execute unless score @s mr_enemy_count matches 1.. run scoreboard players reset @s mr_enemy_aggro_time
 execute if score @s mr_enemy_aggro_time matches 250.. as @e[team=rift_enemy] run data modify entity @s last_hurt_by_mob set from entity @e[team=rift_party,limit=1,sort=random] UUID
@@ -24,8 +46,12 @@ execute if score @s mr_enemy_spawn matches 1.. if score @s mr_enemy_count matche
 
 #endless spawn
 execute if entity @s[tag=endless_enabled] if score @s mr_wave matches ..5 if score @s mr_enemy_count matches 1.. run scoreboard players add @s mr_enemy_endless_time 1
-execute if entity @s[tag=endless_enabled] if score @s mr_enemy_endless_time matches 1500.. run function mr_b:enemy_wave/endless_spawn
+execute if entity @s[tag=endless_enabled] if score @s mr_player_misc_setting_2 matches 1 if score @s mr_enemy_endless_time matches 1500.. run function mr_b:enemy_wave/endless_spawn
+execute if entity @s[tag=endless_enabled] if score @s mr_player_misc_setting_2 matches 2 if score @s mr_enemy_endless_time matches 1000.. run function mr_b:enemy_wave/endless_spawn
+execute if entity @s[tag=endless_enabled] if score @s mr_player_misc_setting_2 matches 3 if score @s mr_enemy_endless_time matches 750.. run function mr_b:enemy_wave/endless_spawn
 execute if entity @s[tag=endless_enabled] if score @s mr_enemy_endless_time matches 1500.. run scoreboard players reset @s mr_enemy_endless_time
+execute if entity @s[tag=endless_enabled] if score @s mr_player_misc_setting_2 matches 2.. if score @s mr_enemy_endless_time matches 1000.. run scoreboard players reset @s mr_enemy_endless_time
+execute if entity @s[tag=endless_enabled] if score @s mr_player_misc_setting_2 matches 3 if score @s mr_enemy_endless_time matches 750.. run scoreboard players reset @s mr_enemy_endless_time
 
 
 
@@ -43,6 +69,8 @@ execute if score @s mr_enemy_late_ping matches 150.. if score @s mr_enemy_count 
 execute if score @s mr_wave_delay matches 20 as @n[limit=999,team=rift_party] at @s run function mr_b:sfx/start_ding
 execute if score @s mr_wave_delay matches 40 as @n[limit=999,team=rift_party] at @s run function mr_b:sfx/start_ding
 execute if score @s mr_wave_delay matches 60 as @n[limit=999,team=rift_party] at @s run function mr_b:sfx/start_ding
+
+execute if entity @s[tag=pregame_prep,tag=!run_ongoing,tag=wave_starting] if score @s mr_wave_delay matches 1.. run function mr_b:mechanics/prep_vote/tick
 
 
 execute if score @s[tag=!objective_active_force] mr_enemy_count matches 0 if score @s mr_wave_delay matches 0 run scoreboard players set @s mr_wave_delay 1000
@@ -66,6 +94,11 @@ execute if entity @s[tag=!run_ongoing,tag=!wave_starting] store result score @s 
 
 execute if entity @s[tag=!run_ongoing,tag=!wave_starting] store result bossbar team_status value run scoreboard players get @s mr_team_current
 execute if entity @s[tag=!run_ongoing,tag=!wave_starting] store result bossbar team_status max run scoreboard players get @s mr_team_max
+
+
+execute if score @s mr_team_current < @s mr_team_max run bossbar set team_status name [{"text":" Team Status [ ","bold":true,"color":"dark_green"},{"score":{"name":"@e[name=player_spawn,limit=1,distance=0..]","objective":"mr_team_current"},"color":"red"},{"text":" / ","bold":true,"color":"dark_green"},{"score":{"name":"@e[name=player_spawn,limit=1,distance=0..]","objective":"mr_team_max"},"color":"dark_green"},{"text":" ]","bold":true,"color":"dark_green"}]
+
+execute if score @s mr_team_current = @s mr_team_max run bossbar set team_status name [{"text":" Team Status [ ","bold":true,"color":"dark_green"},{"score":{"name":"@e[name=player_spawn,limit=1,distance=0..]","objective":"mr_team_current"},"color":"green"},{"text":" / ","bold":true,"color":"dark_green"},{"score":{"name":"@e[name=player_spawn,limit=1,distance=0..]","objective":"mr_team_max"},"color":"dark_green"},{"text":" ]","bold":true,"color":"dark_green"}]
 
 bossbar set team_status players @a[team=rift_party,tag=!party_alive,tag=!party_dead]
 
@@ -127,6 +160,9 @@ execute if entity @s[tag=obj_extract] if items entity @a[sort=nearest,team=rift_
 
 execute if entity @s[tag=!obj_extract] if entity @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{extract_item:true}}}}] run kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{extract_item:true}}}}]
 
+
+
+
 #execute if entity @s[tag=wave_starting] unless entity @a[scores={mr_enchant_lily_time=1..}] run scoreboard objectives setdisplay sidebar.team.green mr_shop_player_currency
 #execute if entity @s[tag=run_ongoing] unless entity @a[scores={mr_enchant_lily_time=1..}] run scoreboard objectives setdisplay sidebar.team.green mr_shop_player_currency
 
@@ -134,12 +170,33 @@ execute if entity @s[tag=!obj_extract] if entity @e[type=item,nbt={Item:{compone
 #------------------------------------------------------- [ MENU TOGGLES ] ------------------------------------------------------- 
 
 
-execute if score @s mr_player_misc_setting_1 matches 1 run tag @s add event_guaranteed
-execute if score @s mr_player_misc_setting_2 matches 1 run tag @s add endless_enabled
-execute if score @s mr_player_misc_setting_3 matches 1 run tag @s remove announce_event
-execute if score @s mr_player_misc_setting_4 matches 1 run tag @s add objectives_allowed
+execute if score @s mr_player_misc_setting_1 matches 1.. run tag @s add event_guaranteed
+execute if score @s mr_player_misc_setting_2 matches 1.. run tag @s add endless_enabled
+execute if score @s mr_player_misc_setting_3 matches 1.. run tag @s remove announce_event
+execute if score @s mr_player_misc_setting_4 matches 1.. run tag @s add objectives_allowed
+execute if score @s mr_player_misc_setting_5 matches 1.. run tag @s add boogie_enabled
+execute if score @s mr_player_misc_setting_6 matches 1.. run tag @s add poop_enabled
+execute if score @s mr_player_misc_setting_7 matches 1.. run tag @s add vape_enabled
+execute if score @s mr_player_misc_setting_8 matches 1.. run tag @s add silence_modifier_enabled
 
-execute unless score @s mr_player_misc_setting_1 matches 1 run tag @s remove event_guaranteed
-execute unless score @s mr_player_misc_setting_2 matches 1 run tag @s remove endless_enabled
-execute unless score @s mr_player_misc_setting_3 matches 1 run tag @s add announce_event
-execute unless score @s mr_player_misc_setting_4 matches 1 run tag @s remove objectives_allowed
+
+
+execute unless score @s mr_player_misc_setting_1 matches 1.. run tag @s remove event_guaranteed
+execute unless score @s mr_player_misc_setting_2 matches 1.. run tag @s remove endless_enabled
+execute unless score @s mr_player_misc_setting_3 matches 1.. run tag @s add announce_event
+execute unless score @s mr_player_misc_setting_4 matches 1.. run tag @s remove objectives_allowed
+execute unless score @s mr_player_misc_setting_5 matches 1.. run tag @s remove boogie_enabled
+execute unless score @s mr_player_misc_setting_6 matches 1.. run tag @s remove poop_enabled
+execute unless score @s mr_player_misc_setting_7 matches 1.. run tag @s remove vape_enabled
+execute unless score @s mr_player_misc_setting_8 matches 1.. run tag @s remove silence_modifier_enabled
+
+# Riftshift is marker-owned and therefore ticks here.
+execute if entity @s[tag=run_ongoing,tag=boogie_enabled] run function mr_b:mechanics/modifiers/boogie/tick
+execute if entity @s[tag=run_ongoing,tag=boogie_enabled] run bossbar set riftshift_warning players @a[team=rift_party]
+execute if entity @s[tag=run_ongoing,tag=boogie_enabled] if score @s mr_player_misc_setting_5 matches 1 run bossbar set riftshift_warning max 400
+execute if entity @s[tag=run_ongoing,tag=boogie_enabled] if score @s mr_player_misc_setting_5 matches 2 run bossbar set riftshift_warning max 300
+execute if entity @s[tag=run_ongoing,tag=boogie_enabled] if score @s mr_player_misc_setting_5 matches 3 run bossbar set riftshift_warning max 200
+execute if entity @s[tag=run_ongoing,tag=boogie_enabled] store result bossbar riftshift_warning value run scoreboard players get @s mr_mod_boogie_timer
+execute unless entity @s[tag=run_ongoing,tag=boogie_enabled] run bossbar set riftshift_warning players @a[tag=test]
+
+execute unless entity @s[tag=run_ongoing,tag=boogie_enabled] run scoreboard players set @s mr_mod_boogie_timer 0

@@ -1,3 +1,10 @@
+# Relic state is player-owned and persists like the player's saved Risk-related settings.
+execute unless entity @s[tag=mr_relic_initialized] run function mr_b:mechanics/relic/initialize
+execute if entity @s[tag=mr_relic_initialized] unless score @s mr_relic_rev_saved = @e[name=player_spawn,type=marker,limit=1] mr_relic_rev run function mr_b:mechanics/relic/reset_from_risk
+execute if entity @s[tag=mr_relic_applied] unless entity @e[name=player_spawn,type=marker,tag=run_ongoing] unless entity @e[name=player_spawn,type=marker,tag=wave_starting] run function mr_b:mechanics/relic/clear
+execute if entity @s[tag=mr_relic_applied] run function mr_b:mechanics/relic/passive_tick
+
+scoreboard players enable @s mr_party_kick_vote
 # warn-off-file target-selector-no-dimension
 # warn-off-file target-selector-no-type
 # warn-off-file execute-group
@@ -16,6 +23,9 @@ execute if score @s mr_enchant_lily_hp matches ..0 run attribute @s max_health m
 execute if score @s mr_enchant_lily_hp matches ..0 run scoreboard players reset @s mr_enchant_lily_hp
 execute if score @s mr_enchant_lily_time matches 1.. run scoreboard players remove @s mr_enchant_lily_time 1
 execute if score @s mr_enchant_lily_time matches ..0 run function mr_b:enchant/armor/chestplate/lily/lily_proc
+
+execute if score @s mr_enchant_lily_time matches 1.. store result storage mr_b:timer current_ticks float 1.0 run scoreboard players get @s mr_enchant_lily_time
+execute if score @s mr_enchant_lily_time matches 1.. store result score @s mr_enchant_lily_time_display run compute entity @s float mr_b:second_convert
 
 execute if entity @s[tag=party_alive] if entity @e[name=player_spawn,tag=run_ongoing,type=marker] run clear @s glass_bottle
 
@@ -299,10 +309,11 @@ execute unless items entity @s weapon.* minecraft:written_book[use_cooldown={sec
 
 
 
-execute if score @s mr_custom_weapon_headhunter_ammo matches ..7 if items entity @s weapon.mainhand *[custom_data~{weapon:headhunter}] run scoreboard players add @s mr_custom_weapon_headhunter_reload_time 1
+execute if score @s mr_custom_weapon_headhunter_ammo matches ..7 if items entity @s weapon.mainhand *[custom_data~{weapon:headhunter}] if predicate mr_b:wind_bolt run scoreboard players add @s mr_custom_weapon_headhunter_reload_time 1
+execute if score @s mr_custom_weapon_headhunter_reload_time matches 1.. if items entity @s weapon.mainhand *[custom_data~{weapon:headhunter}] unless predicate mr_b:wind_bolt run scoreboard players reset @s mr_custom_weapon_headhunter_reload_time
 execute if score @s mr_custom_weapon_headhunter_reload_time matches 1.. unless items entity @s weapon.mainhand *[custom_data~{weapon:headhunter}] run scoreboard players reset @s mr_custom_weapon_headhunter_reload_time
-execute if score @s mr_custom_weapon_headhunter_reload_time matches 100.. run scoreboard players set @s mr_custom_weapon_headhunter_ammo 8
-execute if score @s mr_custom_weapon_headhunter_reload_time matches 100.. run scoreboard players reset @s mr_custom_weapon_headhunter_reload_time
+execute if score @s mr_custom_weapon_headhunter_reload_time matches 60.. run scoreboard players set @s mr_custom_weapon_headhunter_ammo 8
+execute if score @s mr_custom_weapon_headhunter_reload_time matches 60.. run scoreboard players reset @s mr_custom_weapon_headhunter_reload_time
 
 execute if score @s mr_custom_weapon_headhunter_shot_delay matches 1.. run scoreboard players remove @s mr_custom_weapon_headhunter_shot_delay 1
 execute if items entity @s weapon.mainhand *[custom_data~{weapon:headhunter}] run title @s actionbar [{text:"[ ",color:"gray"},{score:{name:"@s",objective:"mr_custom_weapon_headhunter_ammo"},color:"gold"},{text:" / 8 ]",color:"gray"}]
@@ -326,3 +337,14 @@ execute if entity @e[tag=anchor_body,predicate=mr_b:find/match_id] as @e[tag=anc
 execute if entity @s[tag=anchor_1_online,tag=anchor_2_online] if score @s mr_ability_rendezvous_cd matches ..0 run function mr_b:ability/spear/rendezvous/range
 
 
+# ------------------------------------------------------- [ GAMEPLAY MODIFIERS ] -------------------------------------------------------
+
+# Player-owned modifier ticks belong here.
+execute if entity @s[tag=party_alive] if entity @e[name=player_spawn,type=marker,tag=run_ongoing,tag=poop_enabled] run function mr_b:mechanics/modifiers/poop/tick
+execute unless entity @e[name=player_spawn,type=marker,tag=run_ongoing,tag=poop_enabled] run scoreboard players set @s mr_mod_poop_pressure 0
+execute unless entity @e[name=player_spawn,type=marker,tag=run_ongoing,tag=poop_enabled] run scoreboard players set @s mr_mod_poop_timer 0
+
+execute if entity @s[tag=party_alive] if entity @e[name=player_spawn,type=marker,tag=run_ongoing,tag=vape_enabled] run function mr_b:mechanics/modifiers/vape/tick
+
+# Remove Oxygen state if the modifier is disabled or the run has ended.
+execute if entity @s[tag=mr_vape_active] unless entity @e[name=player_spawn,type=marker,tag=vape_enabled] run function mr_b:mechanics/modifiers/vape/cleanup

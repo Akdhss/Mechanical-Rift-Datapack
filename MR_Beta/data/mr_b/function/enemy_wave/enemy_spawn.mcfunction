@@ -7,6 +7,8 @@ execute at @s run function mr_b:enemy_wave/enemy_var
 
 execute as @e[tag=mr_unassigned,distance=0..] run function mr_b:enemy_wave/enemy_scale
 
+
+
 execute store result score @e[tag=mr_unassigned,distance=0..] mr_wave_loc_random run random value 1..4
 
 execute as @e[tag=mr_unassigned,distance=0..] if score @s mr_wave_loc_random matches 1 run tag @s add enemy_spawn_1
@@ -15,6 +17,7 @@ execute as @e[tag=mr_unassigned,distance=0..] if score @s mr_wave_loc_random mat
 execute as @e[tag=mr_unassigned,distance=0..] if score @s mr_wave_loc_random matches 4 run tag @s add enemy_spawn_4
 
 execute if entity @e[distance=0..,name=player_spawn,tag=objective_active,type=marker] as @e[tag=mr_unassigned,distance=0..] run function mr_b:enemy_wave/obj_spawn/check
+execute if entity @e[name=player_spawn,tag=silence_modifier_enabled,limit=1,distance=0..,type=marker] as @e[tag=mr_unassigned,distance=0..] run function mr_b:enemy_wave/obj_spawn/silence
 
 execute as @e[tag=mr_unassigned,distance=0..] run function mr_b:enemy_wave/enemy_loc
 

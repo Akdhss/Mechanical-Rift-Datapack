@@ -29,5 +29,7 @@ item replace entity @s container.26 with minecraft:green_stained_glass_pane[cust
 # buttons
 item replace entity @s container.4 with minecraft:totem_of_undying[custom_data={lobby_item:1b,btn:"none"},custom_name={text:"Party Settings",italic:false,color:"green",bold:true}] 1
 item replace entity @s container.11 with minecraft:creeper_banner_pattern[custom_data={lobby_item:1b,btn:"invite"},custom_name={text:"Invite Player",italic:false,color:"green",bold:true},lore=[{text:"Sends a clickable invite list to chat.",italic:false,color:"gray"}]] 1
-item replace entity @s container.15 with minecraft:flower_banner_pattern[custom_data={lobby_item:1b,btn:"kick"},custom_name={text:"Kick Player",italic:false,color:"red",bold:true},lore=[{text:"Not implemented yet.",italic:false,color:"gray"}]] 1
+item replace entity @s container.12 with minecraft:flower_banner_pattern[custom_data={lobby_item:1b,btn:"kick"},custom_name={text:"Kick Player",italic:false,color:"red",bold:true},lore=[{text:"Start a party-wide vote to remove a player.",italic:false,color:"gray"}]] 1
 item replace entity @s container.22 with minecraft:arrow[custom_data={lobby_item:1b,btn:"go_home"},custom_name={text:"Back",italic:false,color:"white",bold:true}] 1
+item replace entity @s container.14 with minecraft:player_head[custom_data={lobby_item:1b,btn:"party_list"},custom_name={text:"Party Members",italic:false,color:"aqua",bold:true},lore=[{text:"View every party member and their ready status.",italic:false,color:"gray"}]] 1
+item replace entity @s container.15 with minecraft:redstone[custom_data={lobby_item:1b,btn:"leave_party"},custom_name={text:"Leave Party",italic:false,color:"red",bold:true},lore=[{text:"Leave your current party.",italic:false,color:"gray"}]] 1

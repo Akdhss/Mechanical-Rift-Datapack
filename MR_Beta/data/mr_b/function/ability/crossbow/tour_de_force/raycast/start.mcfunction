@@ -1,7 +1,9 @@
+execute if entity @s[tag=mr_stun] run return 0
 execute unless score @s mr_tdf_ammo matches 1.. run return 0
 execute if score @s mr_tdf_shot_delay matches 1.. run return 0
 scoreboard players set @s mr_tdf_shot_delay 20
 tag @s add raycast_tdf
+tag @s remove tdf_trademark_spawned
 # the 4th (last) bullet
 execute if score @s mr_tdf_ammo matches 1 run tag @s add tdf_final
 scoreboard players set @s mr_tdf_kill_check 0
@@ -33,6 +35,7 @@ playsound mr_b:skill/tour_de_force/tdf_ally_shoot_far master @a[tag=!raycast_tdf
 
 tag @s remove tdf_final
 tag @s remove raycast_tdf
+tag @s remove tdf_trademark_spawned
 
 
 

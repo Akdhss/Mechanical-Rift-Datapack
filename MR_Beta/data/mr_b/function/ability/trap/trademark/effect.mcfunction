@@ -1,4 +1,4 @@
-execute as @e[team=rift_enemy,distance=..2.5] run damage @s 30 explosion
+execute as @e[team=rift_enemy,distance=..4.5] run damage @s 30 explosion
 
 
 

@@ -66,6 +66,8 @@ execute as @e[tag=mr_unassigned,type=iron_golem] run attribute @s movement_speed
 execute as @e[tag=mr_unassigned,type=piglin_brute] run attribute @s movement_speed modifier add elite_movement_speed_scale -.25 add_multiplied_base
 
 
+execute if entity @s[tag=mr_unassigned,tag=!mr_risk_fortified] if score @e[name=player_spawn,type=marker,limit=1] mr_player_misc_setting_9 matches 1.. run function mr_b:mechanics/risk/enemy_fortify
+
 
 execute as @e[name=player_spawn] store result score @s global_random run random value 1..5
 execute as @e[name=player_spawn] if score @s global_random matches 1 as @e[tag=mr_unassigned] run attribute @s movement_speed modifier add random_movement_speed_variation -.05 add_multiplied_total

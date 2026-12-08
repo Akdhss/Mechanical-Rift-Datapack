@@ -76,6 +76,43 @@ scoreboard objectives add mr_player_misc_setting_1 dummy
 scoreboard objectives add mr_player_misc_setting_2 dummy
 scoreboard objectives add mr_player_misc_setting_3 dummy
 scoreboard objectives add mr_player_misc_setting_4 dummy
+scoreboard objectives add mr_player_misc_setting_5 dummy
+scoreboard objectives add mr_player_misc_setting_6 dummy
+scoreboard objectives add mr_player_misc_setting_7 dummy
+scoreboard objectives add mr_player_misc_setting_8 dummy
+scoreboard objectives add mr_player_misc_setting_9 dummy
+scoreboard objectives add mr_player_misc_setting_10 dummy
+scoreboard objectives add mr_risk_score dummy
+scoreboard objectives add mr_risk_math dummy
+
+# Relic Shop: individual, persistent player purchases and point balances.
+scoreboard objectives add mr_relic_points dummy
+scoreboard objectives add mr_relic_hp dummy
+scoreboard objectives add mr_relic_mvspd dummy
+scoreboard objectives add mr_relic_damage dummy
+scoreboard objectives add mr_relic_money dummy
+scoreboard objectives add mr_relic_threat dummy
+scoreboard objectives add mr_relic_unstoppable dummy
+scoreboard objectives add mr_relic_quickcycle dummy
+scoreboard objectives add mr_relic_unstoppable_cd dummy
+scoreboard objectives add mr_relic_threat_timer dummy
+scoreboard objectives add mr_relic_quickcycle_progress dummy
+scoreboard objectives add mr_relic_rev dummy
+scoreboard objectives add mr_relic_rev_saved dummy
+scoreboard objectives add mr_obj_extract_goal dummy
+scoreboard players set #100 mr_risk_math 100
+scoreboard players set #85 mr_risk_math 85
+scoreboard players set #70 mr_risk_math 70
+scoreboard players set #55 mr_risk_math 55
+
+# Gameplay modifier runtime
+scoreboard objectives add mr_mod_random dummy
+scoreboard objectives add mr_mod_boogie_timer dummy
+scoreboard objectives add mr_mod_poop_pressure dummy
+scoreboard objectives add mr_mod_poop_timer dummy
+scoreboard objectives add mr_mod_poop_warning dummy
+scoreboard objectives add mr_mod_vape_timer dummy
+scoreboard objectives add mr_mod_vape_display dummy
 scoreboard objectives add mr_player_misc_setting_enabled dummy
 
 scoreboard objectives add mr_player_invite_queue dummy
@@ -98,6 +135,18 @@ scoreboard objectives add mr_team_max dummy
 scoreboard objectives add mr_team_current dummy
 
 scoreboard objectives add ready_state dummy
+scoreboard objectives add mr_party_autostart dummy
+scoreboard objectives add mr_prep_vote_state dummy
+scoreboard objectives add mr_prep_vote_count dummy
+scoreboard objectives add mr_prep_start_vote trigger
+scoreboard players set #party_autostart mr_party_autostart -1
+scoreboard players set #party_autostart_twenty mr_party_autostart 20
+scoreboard players set #party_autostart_seconds mr_party_autostart 0
+scoreboard players set #prep_vote_yes mr_prep_vote_count 0
+scoreboard players set #prep_vote_total mr_prep_vote_count 0
+scoreboard players set #prep_vote_needed mr_prep_vote_count 0
+scoreboard players set #prep_vote_two mr_prep_vote_count 2
+
 scoreboard objectives add mr_difficulty dummy
 scoreboard objectives add player_death deathCount
 
@@ -106,6 +155,7 @@ scoreboard objectives add mr_enemy_credit_drop teamkill.dark_red
 scoreboard objectives add mr_wave dummy
 scoreboard objectives add mr_wave_dlc dummy
 scoreboard objectives add mr_wave_delay dummy
+scoreboard objectives add mr_wave_delay_display dummy
 scoreboard objectives add mr_wave_enemy dummy
 scoreboard objectives add mr_wave_count dummy
 scoreboard objectives add mr_enemy_count dummy
@@ -118,6 +168,8 @@ scoreboard objectives add mr_enemy_special_limit dummy
 scoreboard objectives add mr_enemy_scale_party dummy
 scoreboard objectives add mr_enemy_endless_time dummy
 scoreboard objectives add mr_enemy_death_check dummy
+scoreboard objectives add mr_enemy_silence_spawn_random dummy
+scoreboard objectives add mr_enemy_silence_spawn_random_value dummy
 
 
 scoreboard objectives add mr_special_enemy_deadshot_snipe dummy
@@ -215,6 +267,7 @@ scoreboard objectives add mr_enchant_blade_call_count dummy
 scoreboard objectives add mr_enchant_blade_call_kill minecraft.custom:minecraft.mob_kills
 scoreboard objectives add mr_enchant_blade_call_kill_ult minecraft.custom:minecraft.mob_kills
 scoreboard objectives add mr_enchant_lily_time dummy
+scoreboard objectives add mr_enchant_lily_time_display dummy
 scoreboard objectives add mr_enchant_lily_hp dummy
 scoreboard objectives add mr_enchant_debil_time dummy
 scoreboard objectives add mr_enchant_aether_time dummy
@@ -339,6 +392,8 @@ scoreboard objectives add mr_dummy_hp_calc dummy
 scoreboard objectives add mr_dummy_hp_current dummy
 scoreboard objectives add mr_dummy_hit_count dummy
 
+
+
 bossbar add silence_effect [{"text":"「 Silence Duration 」","bold":true,"color":"white"}]
 bossbar set silence_effect color white
 
@@ -366,7 +421,11 @@ bossbar set disarm_effect color white
 bossbar add afterburn_effect [{"text":"「 Afterburn Duration 」","bold":true,"color":"#d47100"}]
 bossbar set afterburn_effect color red
 
-bossbar add team_status [{"text":" Team Status ","bold":true,"color":"dark_green"}]
+bossbar add riftshift_warning [{"text":"Riftshift Instability","bold":true,"color":"light_purple"}]
+bossbar set riftshift_warning color purple
+bossbar set riftshift_warning style progress
+
+bossbar add team_status [{"text":" Team Status [ ","bold":true,"color":"dark_green"},{"score":{"name":"@e[name=player_spawn,limit=1,distance=0..]","objective":"mr_team_current"}},{"text":" / ","bold":true,"color":"dark_green"},{"score":{"name":"@e[name=player_spawn,limit=1,distance=0..]","objective":"mr_team_max"}},{"text":" ]","bold":true,"color":"dark_green"}]
 bossbar set team_status color green
 
 bossbar add wave_progress [{"text":"Wave Progress","bold":true,"color":"dark_red"}]
@@ -391,3 +450,15 @@ function mr_b:bow/load
 execute as @a run attribute @s minecraft:knockback_resistance modifier remove sturdy_body
 execute as @a run attribute @s minecraft:explosion_knockback_resistance modifier remove sturdy_body
 
+
+scoreboard objectives add mr_party_kick_queue dummy
+scoreboard objectives add mr_party_kick_target trigger
+scoreboard objectives add mr_party_kick_vote trigger
+scoreboard objectives add mr_party_kick_voted dummy
+scoreboard objectives add mr_party_kick_id dummy
+scoreboard objectives add mr_party_kick_count dummy
+scoreboard objectives add mr_party_kick_timer dummy
+scoreboard objectives add mr_party_kick_check dummy
+scoreboard players set #party_kick_active mr_party_kick_count 0
+tag @a remove party_kick_target
+tag @a remove party_kick_menu

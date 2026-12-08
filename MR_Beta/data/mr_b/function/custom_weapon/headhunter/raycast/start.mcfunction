@@ -1,3 +1,4 @@
+execute if entity @s[tag=mr_stun] run return 0
 execute if score @s mr_custom_weapon_headhunter_ammo matches ..0 run return 0
 execute if score @s mr_custom_weapon_headhunter_shot_delay matches 1.. run return 0
 scoreboard players reset @s mr_custom_weapon_headhunter_reload_time

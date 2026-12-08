@@ -1,7 +1,9 @@
-execute unless entity @s[tag=announce_event] run return fail
-
-
+# Tier I conceals text announcements but leaves the event cue audible.
+# Tier II also suppresses the event activation sound.
+execute if score @e[name=player_spawn,type=marker,limit=1] mr_player_misc_setting_3 matches 2.. run return 0
 execute as @e[team=rift_party] at @s run function mr_b:sfx/event_start
+execute if score @e[name=player_spawn,type=marker,limit=1] mr_player_misc_setting_3 matches 1.. run return 0
+execute unless entity @s[tag=announce_event] run return fail
 
 #execute as @e[name=player_spawn,scores={mr_event_random=1..}] run title @a[team=rift_party] title {text:"-- EVENT! --",bold:true,color:"dark_red"}
 

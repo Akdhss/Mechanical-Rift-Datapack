@@ -23,13 +23,13 @@ execute as @e[name=anchor_2,distance=..5,predicate=mr_b:find/match_id] at @e[nam
 execute as @e[name=anchor_1,distance=..5,predicate=mr_b:find/match_id] at @e[name=anchor_2,predicate=mr_b:find/match_id] run playsound mr_b:skill/rendezvous/rendezvous_tp1 master @a ~ ~ ~
 execute as @e[name=anchor_2,distance=..5,predicate=mr_b:find/match_id] at @e[name=anchor_1,predicate=mr_b:find/match_id] run playsound mr_b:skill/rendezvous/rendezvous_tp1 master @a ~ ~ ~
 
-execute as @e[name=anchor_1_body,tag=anchor_body_main,predicate=mr_b:find/match_id] run data modify entity @s block_state set value redstone_block
-execute as @e[name=anchor_2_body,tag=anchor_body_main,predicate=mr_b:find/match_id] run data modify entity @s block_state set value redstone_block
+execute if entity @e[name=player_spawn,tag=run_ongoing] as @e[name=anchor_1_body,tag=anchor_body_main,predicate=mr_b:find/match_id] run data modify entity @s block_state set value redstone_block
+execute if entity @e[name=player_spawn,tag=run_ongoing] as @e[name=anchor_2_body,tag=anchor_body_main,predicate=mr_b:find/match_id] run data modify entity @s block_state set value redstone_block
 
 
 execute if entity @s[tag=teleported] run effect give @s slowness 2 255 true
 execute if entity @s[tag=teleported] run effect give @s blindness 1 255 true
-execute if entity @s[tag=teleported] run scoreboard players set @s mr_ability_rendezvous_cd 300
+execute if entity @e[name=player_spawn,tag=run_ongoing] if entity @s[tag=teleported] run scoreboard players set @s mr_ability_rendezvous_cd 300
 
 
 

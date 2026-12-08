@@ -1,4 +1,4 @@
-title @s actionbar {text:"-- You have bought the Galeheart Kit --",bold:true,color:"gold"}
+title @s actionbar {text:"-- You have bought the Windrunner's Spursheart Kit --",bold:true,color:"gold"}
 scoreboard players remove @s mr_shop_player_currency 850
 item replace entity @s armor.head with netherite_helmet[enchantments={projectile_protection:1},trim={material:"emerald",pattern:"minecraft:flow"}] 1
 item replace entity @s armor.chest with netherite_chestplate[enchantments={projectile_protection:1},trim={material:"emerald",pattern:"minecraft:bolt"}] 1

@@ -1,3 +1,4 @@
+tag @e[name=player_spawn,type=marker,limit=1] remove pregame_prep
 execute as @e[name=player_spawn] run tag @s add run_ongoing
 
 ### initial effects ###
