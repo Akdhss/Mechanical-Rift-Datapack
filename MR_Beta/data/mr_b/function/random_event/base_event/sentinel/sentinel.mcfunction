@@ -1,8 +1,8 @@
-execute if score @s mr_difficulty matches 1..2 run summon area_effect_cloud ~ ~ ~ {Passengers:[{id:ravager,PersistenceRequired:1b,CustomName:"sentinel",Tags:["wave_mob","pathing_mob","landing","mr_unassigned"]}]}
+execute if score #mr_spawn mr_difficulty matches 1..2 run summon area_effect_cloud ~ ~ ~ {Passengers:[{id:ravager,PersistenceRequired:1b,CustomName:"sentinel",Tags:["wave_mob","pathing_mob","landing","mr_unassigned"]}]}
 
-execute if score @s mr_difficulty matches 3 run summon area_effect_cloud ~ ~ ~ {Passengers:[{id:ravager,PersistenceRequired:1b,CustomName:"sentinel",Tags:["wave_mob","pathing_mob","landing","mr_unassigned"]},{id:ravager,PersistenceRequired:1b,CustomName:"sentinel",Tags:["wave_mob","pathing_mob","landing","mr_unassigned"]}]}
+execute if score #mr_spawn mr_difficulty matches 3 run summon area_effect_cloud ~ ~ ~ {Passengers:[{id:ravager,PersistenceRequired:1b,CustomName:"sentinel",Tags:["wave_mob","pathing_mob","landing","mr_unassigned"]},{id:ravager,PersistenceRequired:1b,CustomName:"sentinel",Tags:["wave_mob","pathing_mob","landing","mr_unassigned"]}]}
 
-execute if score @s mr_difficulty matches 4 run summon area_effect_cloud ~ ~ ~ {Passengers:[{id:ravager,PersistenceRequired:1b,CustomName:"sentinel",Tags:["wave_mob","pathing_mob","landing","mr_unassigned"]},{id:ravager,PersistenceRequired:1b,CustomName:"sentinel",Tags:["wave_mob","pathing_mob","landing","mr_unassigned"]},{id:ravager,PersistenceRequired:1b,CustomName:"sentinel",Tags:["wave_mob","pathing_mob","landing","mr_unassigned"]}]}
+execute if score #mr_spawn mr_difficulty matches 4 run summon area_effect_cloud ~ ~ ~ {Passengers:[{id:ravager,PersistenceRequired:1b,CustomName:"sentinel",Tags:["wave_mob","pathing_mob","landing","mr_unassigned"]},{id:ravager,PersistenceRequired:1b,CustomName:"sentinel",Tags:["wave_mob","pathing_mob","landing","mr_unassigned"]},{id:ravager,PersistenceRequired:1b,CustomName:"sentinel",Tags:["wave_mob","pathing_mob","landing","mr_unassigned"]}]}
 
 
 
@@ -22,4 +22,4 @@ execute as @e[tag=mr_unassigned] if score @s mr_wave_loc_random matches 1 run ta
 execute as @e[tag=mr_unassigned] if score @s mr_wave_loc_random matches 2 run tag @s add enemy_spawn_2
 execute as @e[tag=mr_unassigned] if score @s mr_wave_loc_random matches 3 run tag @s add enemy_spawn_3
 execute as @e[tag=mr_unassigned] if score @s mr_wave_loc_random matches 4 run tag @s add enemy_spawn_4
-execute as @e[tag=mr_unassigned] run function mr_b:enemy_wave/enemy_loc
+execute as @e[tag=mr_unassigned] run function mr_b:enemy_wave/spawn/start

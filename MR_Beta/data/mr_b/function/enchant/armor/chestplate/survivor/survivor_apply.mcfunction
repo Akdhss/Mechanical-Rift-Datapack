@@ -1,7 +1,5 @@
+# Recalculate continuously so Survivor continues scaling beyond round five.
 attribute @s max_health modifier remove survivor_max_hp
-
-execute if score @e[limit=1,name=player_spawn] mr_wave_count matches 1 run attribute @s max_health modifier add survivor_max_hp .1 add_multiplied_total
-execute if score @e[limit=1,name=player_spawn] mr_wave_count matches 2 run attribute @s max_health modifier add survivor_max_hp .2 add_multiplied_total
-execute if score @e[limit=1,name=player_spawn] mr_wave_count matches 3 run attribute @s max_health modifier add survivor_max_hp .3 add_multiplied_total
-execute if score @e[limit=1,name=player_spawn] mr_wave_count matches 4 run attribute @s max_health modifier add survivor_max_hp .4 add_multiplied_total
-execute if score @e[limit=1,name=player_spawn] mr_wave_count matches 5 run attribute @s max_health modifier add survivor_max_hp .5 add_multiplied_total
+scoreboard players operation .survivor mr_temp = #mr_spawn mr_wave_count
+execute store result storage mr_b:survivor amount double 0.1 run scoreboard players get .survivor mr_temp
+function mr_b:enchant/armor/chestplate/survivor/survivor_apply_macro with storage mr_b:survivor

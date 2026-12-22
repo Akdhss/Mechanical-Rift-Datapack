@@ -24,7 +24,7 @@ attribute @s explosion_knockback_resistance modifier remove determination_max_he
 
 bossbar set wave_progress players @a[tag=test]
 
-execute store result bossbar wave_delay max run scoreboard players get @e[name=player_spawn,limit=1,distance=0..] mr_wave_delay
+execute store result bossbar wave_delay max run scoreboard players get #mr_spawn mr_wave_delay
 bossbar set wave_delay players @s[team=rift_party]
 
 effect give @s speed 50 2 true
@@ -33,7 +33,9 @@ tellraw @s {text:" ",bold:true,color:"gold"}
 tellraw @s {text:"----- WAVE FINISHED -----",bold:true,color:"gold"}
 tellraw @s {text:" ",bold:true,color:"gold"}
 
-tellraw @s ["",{text:"Next Wave: ",bold:true,color:"red"},{score:{name:"@e[name=player_spawn]",objective:"mr_wave_count"},color:"dark_red",bold:true}]
+scoreboard players operation #next_wave mr_temp = #mr_spawn mr_wave
+scoreboard players add #next_wave mr_temp 1
+tellraw @s ["",{text:"Next Wave: ",bold:true,color:"red"},{score:{name:"#next_wave",objective:"mr_temp"},color:"dark_red",bold:true}]
 tellraw @s {text:" ",bold:true,color:"gold"}
 
 execute as @e[name=player_spawn,distance=0..] run function mr_b:objective/obj_clear
@@ -42,4 +44,4 @@ function mr_b:enemy_wave/endwave_credit
 
 execute at @s run function mr_b:sfx/wave_end
 
-tag @e[name=player_spawn,distance=0..] add wave_finished
+data modify storage mr_b:main gamestate.wave_finished set value 1b

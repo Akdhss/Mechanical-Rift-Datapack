@@ -1,8 +1,8 @@
 scoreboard players set @s[tag=collapse_ready] mr_fallen_skill_random 2
 
-execute if score @e[name=player_spawn,limit=1] mr_difficulty matches ..2 run scoreboard players set @s[tag=!collapse_ready] mr_fallen_skill_random 2
+execute if score #mr_spawn mr_difficulty matches ..2 run scoreboard players set @s[tag=!collapse_ready] mr_fallen_skill_random 2
 
-execute if score @e[name=player_spawn,limit=1] mr_difficulty matches 3.. store result score @s[tag=!collapse_ready] mr_fallen_skill_random run random value 2..3
+execute if score #mr_spawn mr_difficulty matches 3.. store result score @s[tag=!collapse_ready] mr_fallen_skill_random run random value 2..3
 
 
 execute at @s if entity @e[team=rift_party,distance=..3] run scoreboard players set @s mr_fallen_skill_random 1

@@ -5,11 +5,11 @@ execute unless entity @e[name=player_spawn,limit=1,type=marker] run scoreboard p
 execute unless entity @e[name=player_spawn,limit=1,type=marker] run return 0
 
 # Stop the countdown if a game is already starting or running.
-execute if entity @e[name=player_spawn,limit=1,type=marker,tag=wave_starting] run scoreboard players set #party_autostart mr_party_autostart -1
-execute if entity @e[name=player_spawn,limit=1,type=marker,tag=run_ongoing] run scoreboard players set #party_autostart mr_party_autostart -1
+execute if data storage mr_b:main gamestate.wave_starting run scoreboard players set #party_autostart mr_party_autostart -1
+execute if data storage mr_b:main gamestate.run_ongoing run scoreboard players set #party_autostart mr_party_autostart -1
 
-execute if entity @e[name=player_spawn,limit=1,type=marker,tag=wave_starting] run return 0
-execute if entity @e[name=player_spawn,limit=1,type=marker,tag=run_ongoing] run return 0
+execute if data storage mr_b:main gamestate.wave_starting run return 0
+execute if data storage mr_b:main gamestate.run_ongoing run return 0
 
 # Ensure every party member has a ready_state score.
 execute as @a[team=rift_party] unless score @s ready_state matches 0.. run scoreboard players set @s ready_state 0

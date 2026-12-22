@@ -1,6 +1,7 @@
 # warn-off-file execute-group
 # warn-off-file target-selector-no-type
 #runs every tick
+function mr_b:timer/tick
 
 kill @e[distance=0..,type=area_effect_cloud]
 function mr_b:ui/lobby/tick
@@ -31,7 +32,7 @@ execute as @e[tag=used,distance=0..,type=item_display] if score @s blade_call_ti
 execute as @a[team=!rift_party] if items entity @s container.* *[use_cooldown={seconds:1,cooldown_group:menu_item}] run clear @s *[use_cooldown={seconds:1,cooldown_group:menu_item}]
 
 execute as @e[tag=pathing_mob,team=rift_enemy,limit=999,distance=0..] at @s run function mr_b:tick_branch/pathing_mob_tick
-execute as @e[name=player_spawn,limit=1,tag=!run_fail_end,distance=0..,type=marker] at @s run function mr_b:tick_branch/marker_tick
+execute unless data storage mr_b:main gamestate.run_fail_end as @e[name=player_spawn,limit=1,distance=0..,type=marker] at @s run function mr_b:tick_branch/marker_tick
 # Return dropped class ability items to their original owner.
 execute if entity @e[predicate=mr_b:item_nondroppable,distance=0..,type=item] as @e[predicate=mr_b:item_nondroppable,distance=0..,type=item] at @s on origin run data modify entity @e[sort=nearest,limit=1,predicate=mr_b:item_nondroppable,distance=0..,type=item] Owner set from entity @s UUID
 execute if entity @e[predicate=mr_b:item_nondroppable,distance=0..,type=item] as @e[predicate=mr_b:item_nondroppable,distance=0..,type=item] run data modify entity @s PickupDelay set value 0s
@@ -107,14 +108,6 @@ execute as @a[tag=traitor] if score @s player_death matches 1.. run function mr_
 
 
 
-execute store result bossbar boss_bar value run data get entity @e[tag=boss,tag=!boss_invulnerable,limit=1,distance=0..] Health
-execute if entity @e[tag=captain,distance=0..] run bossbar set boss_bar name [{"text":"The Captain: "},{"score":{"name":"@e[tag=boss,limit=1,tag=!boss_invulnerable,distance=0..]","objective":"mr_boss_hp"}},{"text":" HP"}]
-execute if entity @e[tag=fallen,distance=0..] run bossbar set boss_bar name [{"text":"The Fallen: "},{"score":{"name":"@e[tag=boss,limit=1,distance=0..]","objective":"mr_boss_hp"}},{"text":" HP"}]
-execute as @e[tag=boss,tag=!boss_invulnerable,limit=1,distance=0..] store result bossbar boss_bar max run attribute @s max_health get
-
-execute as @e[tag=boss,tag=!boss_invulnerable,distance=0..] store result score @s mr_boss_hp run data get entity @s Health
-execute unless entity @e[tag=boss,distance=0..] run bossbar remove boss_bar
-execute unless entity @e[tag=boss,distance=0..] run bossbar remove ability_cd
 
 
 execute as @e[tag=skypiercer_arrow,distance=0..,type=arrow] at @s run function mr_b:enchant/crossbow/skypiercer/skypiercer_trail
@@ -178,4 +171,3 @@ execute as @e[tag=camera,scores={camera_time=35..},distance=0..,type=item_displa
 execute if entity @e[nbt={Item:{components:{"minecraft:custom_data":{shop_item:1b}}}},distance=0..,type=item] as @e[tag=menu_cart,distance=0..,type=minecraft:chest_minecart] at @s run function mr_b:ui/shop/tick
 kill @e[nbt={Item:{components:{"minecraft:custom_data":{shop_item:1b}}}},distance=0..,type=item]
 execute as @e[tag=menu_cart,distance=0..,type=minecraft:chest_minecart] at @s as @a if score @s shop_id = @e[tag=menu_cart,limit=1,sort=nearest,distance=0..,type=minecraft:chest_minecart] shop_id at @s anchored eyes run tp @e[tag=menu_cart,limit=1,sort=nearest,distance=0..,type=minecraft:chest_minecart] ~ ~1.25 ~
-

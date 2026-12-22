@@ -1,7 +1,7 @@
 # Do nothing when no relic tiers are owned.
 execute unless score @s mr_relic_hp matches 1.. unless score @s mr_relic_mvspd matches 1.. unless score @s mr_relic_damage matches 1.. unless score @s mr_relic_money matches 1.. unless score @s mr_relic_threat matches 1.. unless score @s mr_relic_unstoppable matches 1.. unless score @s mr_relic_quickcycle matches 1.. run return 0
-scoreboard players operation @s mr_relic_points = @e[name=player_spawn,type=marker,limit=1] mr_risk_score
-scoreboard players operation @s mr_relic_rev_saved = @e[name=player_spawn,type=marker,limit=1] mr_relic_rev
+scoreboard players operation @s mr_relic_points = #mr_spawn mr_risk_score
+scoreboard players operation @s mr_relic_rev_saved = #mr_spawn mr_relic_rev
 
 scoreboard players set @s mr_relic_hp 0
 scoreboard players set @s mr_relic_mvspd 0

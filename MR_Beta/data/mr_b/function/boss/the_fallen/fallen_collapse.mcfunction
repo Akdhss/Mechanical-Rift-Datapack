@@ -10,5 +10,8 @@ execute as @a run playsound mr_b:enemy/boss/fallen/revive master @s ~ ~ ~ .9 .75
 
 tag @s remove collapse_ready
 tag @s add collapsing
-scoreboard players set @e[tag=boss] mr_fallen_collapse_cd 0
-schedule function mr_b:boss/the_fallen/fallen_lines 2s
+scoreboard players set @s mr_fallen_collapse_cd 0
+summon marker ~ ~ ~ {Tags:["mr_delayed_timer","mr_timer_fallen_lines","mr_timer_unset"]}
+execute as @e[tag=mr_timer_fallen_lines,tag=mr_timer_unset] run scoreboard players set @s mr_timer 40
+scoreboard players operation @e[tag=mr_timer_fallen_lines,tag=mr_timer_unset] mr_boss_id = @s mr_boss_id
+tag @e[tag=mr_timer_fallen_lines,tag=mr_timer_unset] remove mr_timer_unset

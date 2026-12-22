@@ -1,6 +1,6 @@
 execute unless entity @e[name=player_spawn,limit=1,type=marker] run return fail
-execute if entity @e[name=player_spawn,limit=1,type=marker,tag=wave_starting] run return fail
-execute if entity @e[name=player_spawn,limit=1,type=marker,tag=run_ongoing] run return fail
+execute if data storage mr_b:main gamestate.wave_starting run return fail
+execute if data storage mr_b:main gamestate.run_ongoing run return fail
 
 scoreboard players add @p[team=rift_party] ready_state 1
 execute as @p[team=rift_party,scores={ready_state=1}] run title @s actionbar {text:"-- READY --",bold:true,color:"dark_green"}

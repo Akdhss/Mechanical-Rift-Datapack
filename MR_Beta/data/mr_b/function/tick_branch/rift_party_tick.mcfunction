@@ -1,7 +1,8 @@
+# warn-off-file execute-group
 # Relic state is player-owned and persists like the player's saved Risk-related settings.
 execute unless entity @s[tag=mr_relic_initialized] run function mr_b:mechanics/relic/initialize
-execute if entity @s[tag=mr_relic_initialized] unless score @s mr_relic_rev_saved = @e[name=player_spawn,type=marker,limit=1] mr_relic_rev run function mr_b:mechanics/relic/reset_from_risk
-execute if entity @s[tag=mr_relic_applied] unless entity @e[name=player_spawn,type=marker,tag=run_ongoing] unless entity @e[name=player_spawn,type=marker,tag=wave_starting] run function mr_b:mechanics/relic/clear
+execute if entity @s[tag=mr_relic_initialized] unless score @s mr_relic_rev_saved = #mr_spawn mr_relic_rev run function mr_b:mechanics/relic/reset_from_risk
+execute if entity @s[tag=mr_relic_applied] unless data storage mr_b:main gamestate.run_ongoing unless data storage mr_b:main gamestate.wave_starting run function mr_b:mechanics/relic/clear
 execute if entity @s[tag=mr_relic_applied] run function mr_b:mechanics/relic/passive_tick
 
 scoreboard players enable @s mr_party_kick_vote
@@ -27,7 +28,7 @@ execute if score @s mr_enchant_lily_time matches ..0 run function mr_b:enchant/a
 execute if score @s mr_enchant_lily_time matches 1.. store result storage mr_b:timer current_ticks float 1.0 run scoreboard players get @s mr_enchant_lily_time
 execute if score @s mr_enchant_lily_time matches 1.. store result score @s mr_enchant_lily_time_display run compute entity @s float mr_b:second_convert
 
-execute if entity @s[tag=party_alive] if entity @e[name=player_spawn,tag=run_ongoing,type=marker] run clear @s glass_bottle
+execute if entity @s[tag=party_alive] if data storage mr_b:main gamestate.run_ongoing run clear @s glass_bottle
 
 execute if entity @s[tag=hailstorm_buff] run tag @s remove hailstorm_buff
 
@@ -84,7 +85,7 @@ execute unless items entity @s armor.chest *[enchantments~[{enchantments:"mr_b:a
 execute if entity @s[tag=!party_alive,tag=!party_dead] if score @s ready_state matches 1 at @s run particle dust{color:[0.0,0.84,0.14],scale:1} ~ ~2.5 ~ 0 0 0 0 1
 execute if entity @s[tag=!party_alive,tag=!party_dead] if score @s ready_state matches 0 at @s run particle dust{color:[0.84,0.0,0.0],scale:1} ~ ~2.5 ~ 0 0 0 0 1
 
-execute if entity @e[name=player_spawn,tag=run_ongoing,type=marker] if entity @s[tag=party_alive] if score @s player_death matches 1.. at @s run function mr_b:mechanics/active_death
+execute if data storage mr_b:main gamestate.run_ongoing if entity @s[tag=party_alive] if score @s player_death matches 1.. at @s run function mr_b:mechanics/active_death
 
 execute if entity @s[tag=party_healthy] if score @s mr_player_hp matches ..10 run function mr_b:player/critical_health_announcement
 execute if entity @s[tag=!party_healthy] if score @s mr_player_hp matches 11.. run function mr_b:player/critical_health_revoke
@@ -113,30 +114,26 @@ execute unless score @s mr_effect_disarm_time matches 0.. run scoreboard players
 
 
 
-execute if entity @e[tag=run_ongoing] if entity @e[tag=wave_mob] run bossbar set wave_progress players @a[team=rift_party]
+execute if data storage mr_b:main gamestate.run_ongoing if entity @e[tag=wave_mob] run bossbar set wave_progress players @a[team=rift_party]
 
 
 
 
 
 
-execute if entity @e[name=player_spawn,tag=!run_ongoing,tag=!wave_starting] store result score @s mr_player_lobby_menu_check run clear @s nether_star[custom_name=[{"text":"Menu","italic":false}]] 0
-execute if entity @e[name=player_spawn,tag=!run_ongoing,tag=!wave_starting] if score @s mr_player_lobby_menu_check matches 2.. run clear @s nether_star[custom_name=[{"text":"Menu","italic":false}]]
+execute unless items entity @s hotbar.8 *[minecraft:custom_data~{lobby_launcher:1b}] run clear @s *[minecraft:custom_data~{lobby_launcher:1b}]
 
-execute if entity @e[name=player_spawn,tag=!run_ongoing,tag=!wave_starting] run item replace entity @s hotbar.8 with nether_star[food={can_always_eat:1b,nutrition:0,saturation:0},consumable={consume_seconds:99999,animation:none},use_cooldown={seconds:1,cooldown_group:menu_item},custom_name=[{"text":"Lobby Menu","italic":false}],lore=[{text:"Hold this, then right-click the chest minecart.",italic:false,color:"gray"}],rarity=epic,attribute_modifiers=[{type:block_interaction_range,amount:-4.5,slot:mainhand,operation:add_value,id:"1780659174736"}],custom_data={lobby_launcher:1b}]
 
-execute if entity @e[name=player_spawn,tag=!run_ongoing,tag=!wave_starting] run advancement revoke @s only mr_b:lobby_setting
+execute if entity @e[name=player_spawn,type=marker] unless data storage mr_b:main gamestate.run_ongoing unless data storage mr_b:main gamestate.wave_starting run item replace entity @s hotbar.8 with nether_star[food={can_always_eat:1b,nutrition:0,saturation:0},consumable={consume_seconds:99999,animation:none},use_cooldown={seconds:1,cooldown_group:menu_item},custom_name=[{"text":"Lobby Menu","italic":false}],lore=[{text:"Hold this, then right-click the chest minecart.",italic:false,color:"gray"}],rarity=epic,attribute_modifiers=[{type:block_interaction_range,amount:-4.5,slot:mainhand,operation:add_value,id:"1780659174736"}],custom_data={lobby_launcher:1b}]
+
+execute if entity @e[name=player_spawn,type=marker] unless data storage mr_b:main gamestate.run_ongoing unless data storage mr_b:main gamestate.wave_starting run advancement revoke @s only mr_b:lobby_setting
 execute if score @s mr_player_invite_id matches 0 run scoreboard players add @s mr_player_invite_expire 1
-
-
-execute unless entity @e[name=player_spawn] run title @s actionbar [{text:"-- No Valid Player Spawn Available --",bold:true,color:"dark_red"}]
-execute unless entity @e[name=player_spawn] if score @s mr_player_lobby_menu_toggle matches 1 run function mr_b:general/lobby_menu/menu_off
-execute unless entity @e[name=player_spawn] run clear @s nether_star[custom_name=[{"text":"Menu","italic":false}]]
+execute if items entity @s player.cursor *[minecraft:custom_data~{lobby_launcher:1b}] run item replace entity @s player.cursor with minecraft:air
 
 
 
-execute if entity @e[tag=wave_starting] as @e[type=item] at @s on origin run data modify entity @e[sort=nearest,limit=1,type=item] Owner set from entity @s UUID
-execute if entity @e[tag=wave_starting] as @e[type=item] run data modify entity @s PickupDelay set value 0s
+execute if data storage mr_b:main gamestate.wave_starting as @e[type=item] at @s on origin run data modify entity @e[sort=nearest,limit=1,type=item] Owner set from entity @s UUID
+execute if data storage mr_b:main gamestate.wave_starting as @e[type=item] run data modify entity @s PickupDelay set value 0s
 
 execute if entity @s[team=rift_party,tag=ultimate_active] run function mr_b:general/ability/ultimate_active
 execute if entity @s[team=rift_party,tag=ultimate_ready] run function mr_b:general/ability/ultimate_active
@@ -220,7 +217,7 @@ execute if entity @s[tag=tour_de_force_user] run function mr_b:ability/crossbow/
 execute if entity @s[tag=double_tap_user] if score @s mr_ability_double_tap_kill matches 15.. run function mr_b:ability/shield/double_tap/double_tap_give
 execute if entity @s[tag=double_tap_active] if score @s mr_ability_double_tap_kill matches 1.. run function mr_b:ability/shield/double_tap/shield/kill_create
 execute if entity @s[tag=double_tap_active] if score @s mr_ability_double_tap_time matches 1.. at @s run function mr_b:ability/shield/double_tap/shield/effect
-execute if entity @s[tag=double_tap_shield_active,nbt={HurtTime:9s}] if score @s mr_ability_double_tap_time matches 1.. at @s run function mr_b:ability/shield/double_tap/shield/destroy
+
 execute if score @s mr_ability_double_tap_kill_cd matches 1.. run scoreboard players remove @s mr_ability_double_tap_kill_cd 1
 
 execute if score @s mr_ability_contingency_cd matches 1.. run scoreboard players remove @s mr_ability_contingency_cd 1
@@ -292,10 +289,10 @@ execute if score @s mr_player_jump_check matches 1 unless score @s mr_player_jum
 execute if score @s mr_player_jump_check matches 0 unless predicate mr_b:on_ground run scoreboard players set @s mr_player_jump_check 1
 
 
-execute if items entity @s player.cursor *[minecraft:custom_data~{shop_item:1b}] at @s run function mr_b:ui/shop/player_input
-execute if items entity @s container.* *[minecraft:custom_data~{shop_item:1b}] as @e[tag=menu_cart,type=minecraft:chest_minecart] at @s run function mr_b:ui/shop/tick
-execute if items entity @s container.* *[minecraft:custom_data~{shop_item:1b}] run clear @s *[minecraft:custom_data~{shop_item:1b}]
+# Shop buttons are processed only by the cursor-based player_input handler.
+# Do not clear inventory buttons here: that can consume an unprocessed click.
 
+execute if items entity @s player.cursor *[minecraft:custom_data~{shop_item:1b}] at @s run function mr_b:ui/shop/player_input
 execute at @s run function mr_b:ui/lobby/player_tick
 
 scoreboard players operation *this uuid0 = @s uuid0
@@ -312,6 +309,9 @@ execute unless items entity @s weapon.* minecraft:written_book[use_cooldown={sec
 execute if score @s mr_custom_weapon_headhunter_ammo matches ..7 if items entity @s weapon.mainhand *[custom_data~{weapon:headhunter}] if predicate mr_b:wind_bolt run scoreboard players add @s mr_custom_weapon_headhunter_reload_time 1
 execute if score @s mr_custom_weapon_headhunter_reload_time matches 1.. if items entity @s weapon.mainhand *[custom_data~{weapon:headhunter}] unless predicate mr_b:wind_bolt run scoreboard players reset @s mr_custom_weapon_headhunter_reload_time
 execute if score @s mr_custom_weapon_headhunter_reload_time matches 1.. unless items entity @s weapon.mainhand *[custom_data~{weapon:headhunter}] run scoreboard players reset @s mr_custom_weapon_headhunter_reload_time
+execute if score @s mr_custom_weapon_headhunter_reload_time matches 20 run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1 1
+execute if score @s mr_custom_weapon_headhunter_reload_time matches 40 run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1 1.5
+execute if score @s mr_custom_weapon_headhunter_reload_time matches 60 run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1 2
 execute if score @s mr_custom_weapon_headhunter_reload_time matches 60.. run scoreboard players set @s mr_custom_weapon_headhunter_ammo 8
 execute if score @s mr_custom_weapon_headhunter_reload_time matches 60.. run scoreboard players reset @s mr_custom_weapon_headhunter_reload_time
 
@@ -340,11 +340,13 @@ execute if entity @s[tag=anchor_1_online,tag=anchor_2_online] if score @s mr_abi
 # ------------------------------------------------------- [ GAMEPLAY MODIFIERS ] -------------------------------------------------------
 
 # Player-owned modifier ticks belong here.
-execute if entity @s[tag=party_alive] if entity @e[name=player_spawn,type=marker,tag=run_ongoing,tag=poop_enabled] run function mr_b:mechanics/modifiers/poop/tick
-execute unless entity @e[name=player_spawn,type=marker,tag=run_ongoing,tag=poop_enabled] run scoreboard players set @s mr_mod_poop_pressure 0
-execute unless entity @e[name=player_spawn,type=marker,tag=run_ongoing,tag=poop_enabled] run scoreboard players set @s mr_mod_poop_timer 0
+execute if entity @s[tag=party_alive] if data storage mr_b:main gamestate.run_ongoing if entity @e[name=player_spawn,type=marker,tag=poop_enabled] run function mr_b:mechanics/modifiers/poop/tick
+execute unless data storage mr_b:main gamestate.run_ongoing run scoreboard players set @s mr_mod_poop_pressure 0
+execute if data storage mr_b:main gamestate.run_ongoing unless entity @e[name=player_spawn,type=marker,tag=poop_enabled] run scoreboard players set @s mr_mod_poop_pressure 0
+execute unless data storage mr_b:main gamestate.run_ongoing run scoreboard players set @s mr_mod_poop_timer 0
+execute if data storage mr_b:main gamestate.run_ongoing unless entity @e[name=player_spawn,type=marker,tag=poop_enabled] run scoreboard players set @s mr_mod_poop_timer 0
 
-execute if entity @s[tag=party_alive] if entity @e[name=player_spawn,type=marker,tag=run_ongoing,tag=vape_enabled] run function mr_b:mechanics/modifiers/vape/tick
+execute if entity @s[tag=party_alive] if data storage mr_b:main gamestate.run_ongoing if entity @e[name=player_spawn,type=marker,tag=vape_enabled] run function mr_b:mechanics/modifiers/vape/tick
 
 # Remove Oxygen state if the modifier is disabled or the run has ended.
 execute if entity @s[tag=mr_vape_active] unless entity @e[name=player_spawn,type=marker,tag=vape_enabled] run function mr_b:mechanics/modifiers/vape/cleanup

@@ -18,7 +18,9 @@ scoreboard players add @s mr_ability_sanc_cd_count 1
 
 tellraw @a [{text:"[",bold:true,color:"dark_green"},{selector:"@a[tag=sanc_activate,limit=1]"},{text:"]",bold:true,color:"dark_green"},{text:" Blessings Incoming!",bold:false,color:"gold"}]
 
-schedule function mr_b:ability/sword/sanctuary/sanc_wind 1s
+summon marker ~ ~ ~ {Tags:["mr_delayed_timer","mr_timer_sanc_wind","mr_timer_unset"]}
+execute as @e[tag=mr_timer_sanc_wind,tag=mr_timer_unset] run scoreboard players set @s mr_timer 20
+tag @e[tag=mr_timer_sanc_wind,tag=mr_timer_unset] remove mr_timer_unset
 
 playsound minecraft:item.trident.return master @a ~ ~ ~ .9 0.6
 playsound minecraft:block.respawn_anchor.set_spawn master @a ~ ~ ~ .8 0.7

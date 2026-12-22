@@ -1,11 +1,11 @@
 # Called by the existing right-click advancement.
 execute unless entity @s[tag=mr_vape_active] run return 0
-execute if score @e[name=player_spawn,type=marker,limit=1] mr_player_misc_setting_7 matches 1 if score @s mr_mod_vape_timer matches 400.. run return 0
-execute if score @e[name=player_spawn,type=marker,limit=1] mr_player_misc_setting_7 matches 2 if score @s mr_mod_vape_timer matches 300.. run return 0
-execute if score @e[name=player_spawn,type=marker,limit=1] mr_player_misc_setting_7 matches 3 if score @s mr_mod_vape_timer matches 200.. run return 0
-execute if score @e[name=player_spawn,type=marker,limit=1] mr_player_misc_setting_7 matches 1 run scoreboard players set @s mr_mod_vape_timer 399
-execute if score @e[name=player_spawn,type=marker,limit=1] mr_player_misc_setting_7 matches 2 run scoreboard players set @s mr_mod_vape_timer 299
-execute if score @e[name=player_spawn,type=marker,limit=1] mr_player_misc_setting_7 matches 3 run scoreboard players set @s mr_mod_vape_timer 199
+execute if score #mr_spawn mr_player_misc_setting_7 matches 1 if score @s mr_mod_vape_timer matches 400.. run return 0
+execute if score #mr_spawn mr_player_misc_setting_7 matches 2 if score @s mr_mod_vape_timer matches 300.. run return 0
+execute if score #mr_spawn mr_player_misc_setting_7 matches 3 if score @s mr_mod_vape_timer matches 200.. run return 0
+execute if score #mr_spawn mr_player_misc_setting_7 matches 1 run scoreboard players set @s mr_mod_vape_timer 399
+execute if score #mr_spawn mr_player_misc_setting_7 matches 2 run scoreboard players set @s mr_mod_vape_timer 299
+execute if score #mr_spawn mr_player_misc_setting_7 matches 3 run scoreboard players set @s mr_mod_vape_timer 199
 
 # Clear only the withdrawal effects while the modifier is active.
 execute if entity @s[tag=mr_vape_withdrawal] run effect give @s slowness 10 0 true

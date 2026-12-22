@@ -10,7 +10,7 @@
         
         "effect": {
           "type": "run_function",
-          "function": "mr_b:enchant/bow/rotation"        
+          "function": "mr_b:general/impulse/rotation"        
         }
       },
       
@@ -38,7 +38,7 @@
       {
         "effect": {
           "type": "run_function",
-          "function": "mr_b:enchant/armor/boots/wind_bolt/macro_jump_init"          
+          "function": "mr_b:general/impulse/macro_jump_init"          
         }
       }
     ]

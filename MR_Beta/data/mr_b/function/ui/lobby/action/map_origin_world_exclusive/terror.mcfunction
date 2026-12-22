@@ -1,5 +1,5 @@
 say map selected [terror]
-
+forceload remove all
 scoreboard players reset @s mr_player_map_menu_toggle
 function mr_b:set_placement/spawn_reset
 tp @s 102 56 52

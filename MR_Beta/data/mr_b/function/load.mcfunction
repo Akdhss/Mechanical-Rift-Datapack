@@ -16,7 +16,7 @@ scoreboard players set @e[type=minecraft:chest_minecart,tag=menu_cart] shop_page
 
 
 
-
+scoreboard objectives add mr_temp dummy
 scoreboard objectives add temp dummy
 
 scoreboard objectives add uuid0 dummy
@@ -213,12 +213,19 @@ scoreboard objectives add mr_obj_extract_spawn_random dummy
 scoreboard objectives add mr_obj_extract_spawn_random_value dummy
 scoreboard objectives add mr_obj_extract_resource dummy
 
-scoreboard objectives add mr_boss_random dummy
 scoreboard objectives add mr_boss_max_hp dummy
 scoreboard objectives add mr_boss_hp dummy
 scoreboard objectives add mr_boss_thresh dummy
 scoreboard objectives add mr_boss_const dummy
 scoreboard players set .shop mr_boss_const 2
+scoreboard players set .interval mr_boss_const 5
+scoreboard players set .boss_dual_wave mr_boss_const 15
+scoreboard objectives add mr_endless_mode dummy
+scoreboard objectives add mr_wave_cap dummy
+scoreboard objectives add mr_event_threshold dummy
+scoreboard objectives add mr_boss_id dummy
+scoreboard objectives add mr_boss_tmp dummy
+scoreboard objectives add mr_scale_tmp dummy
 
 scoreboard objectives add mr_captain_cry_cd dummy
 scoreboard objectives add mr_captain_hp dummy
@@ -425,7 +432,7 @@ bossbar add riftshift_warning [{"text":"Riftshift Instability","bold":true,"colo
 bossbar set riftshift_warning color purple
 bossbar set riftshift_warning style progress
 
-bossbar add team_status [{"text":" Team Status [ ","bold":true,"color":"dark_green"},{"score":{"name":"@e[name=player_spawn,limit=1,distance=0..]","objective":"mr_team_current"}},{"text":" / ","bold":true,"color":"dark_green"},{"score":{"name":"@e[name=player_spawn,limit=1,distance=0..]","objective":"mr_team_max"}},{"text":" ]","bold":true,"color":"dark_green"}]
+bossbar add team_status [{"text":" Team Status [ ","bold":true,"color":"dark_green"},{"score":{"name":"#mr_spawn","objective":"mr_team_current"}},{"text":" / ","bold":true,"color":"dark_green"},{"score":{"name":"#mr_spawn","objective":"mr_team_max"}},{"text":" ]","bold":true,"color":"dark_green"}]
 bossbar set team_status color green
 
 bossbar add wave_progress [{"text":"Wave Progress","bold":true,"color":"dark_red"}]
@@ -462,3 +469,74 @@ scoreboard objectives add mr_party_kick_check dummy
 scoreboard players set #party_kick_active mr_party_kick_count 0
 tag @a remove party_kick_target
 tag @a remove party_kick_menu
+
+# Nether DLC: Hellfire global cycle (20 ticks = 1 second).
+scoreboard objectives add mr_nether_hellfire_cycle dummy
+scoreboard objectives add mr_nether_hellfire dummy
+scoreboard objectives add mr_nether_magma_growth dummy
+scoreboard objectives add mr_cube_size dummy
+scoreboard players set #2400 mr_nether_hellfire 2400
+bossbar add hellfire {"text":"HELLFIRE — BUILDING","bold":true,"color":"gold"}
+bossbar set hellfire color red
+bossbar set hellfire style progress
+bossbar set hellfire max 1200
+
+# One health bar per boss slot (1-4) plus one ability bar per slot; slots are handed out by boss/slot_alloc.
+bossbar add boss_1 {"text":"Boss","bold":true}
+bossbar add boss_2 {"text":"Boss","bold":true}
+bossbar add boss_3 {"text":"Boss","bold":true}
+bossbar add boss_4 {"text":"Boss","bold":true}
+bossbar add boss_ab_1 {"text":"Ability","bold":true,"color":"blue"}
+bossbar add boss_ab_2 {"text":"Ability","bold":true,"color":"blue"}
+bossbar add boss_ab_3 {"text":"Ability","bold":true,"color":"blue"}
+bossbar add boss_ab_4 {"text":"Ability","bold":true,"color":"blue"}
+function mr_b:boss/bar/clear
+
+function mr_b:enemy_wave/scale/init
+
+
+# Global state lives on the #mr_spawn fake player (scoreboards persist in the world save) and storage flags.
+execute unless data storage mr_b:main gamestate run data modify storage mr_b:main gamestate set value {}
+execute unless score #mr_spawn mr_difficulty matches -2147483648..2147483647 run scoreboard players set #mr_spawn mr_difficulty 1
+scoreboard players add #mr_spawn mr_player_count 0
+scoreboard players add #mr_spawn mr_player_misc_setting_1 0
+scoreboard players add #mr_spawn mr_player_misc_setting_2 0
+scoreboard players add #mr_spawn mr_player_misc_setting_3 0
+scoreboard players add #mr_spawn mr_player_misc_setting_4 0
+scoreboard players add #mr_spawn mr_player_misc_setting_5 0
+scoreboard players add #mr_spawn mr_player_misc_setting_6 0
+scoreboard players add #mr_spawn mr_player_misc_setting_7 0
+scoreboard players add #mr_spawn mr_player_misc_setting_8 0
+scoreboard players add #mr_spawn mr_player_misc_setting_9 0
+scoreboard players add #mr_spawn mr_player_misc_setting_10 0
+scoreboard players add #mr_spawn mr_risk_score 0
+scoreboard players add #mr_spawn mr_relic_rev 0
+scoreboard players add #mr_spawn mr_wave_dlc 0
+scoreboard players add #mr_spawn mr_wave_enemy 0
+scoreboard players add #mr_spawn mr_wave_delay 0
+scoreboard players add #mr_spawn mr_wave_count 0
+scoreboard players add #mr_spawn mr_event_time 0
+scoreboard players add #mr_spawn mr_event_meteor_dur 0
+scoreboard players add #mr_spawn mr_team_current 0
+scoreboard players add #mr_spawn mr_team_max 0
+scoreboard players add #mr_spawn mr_wave 0
+scoreboard players add #mr_spawn mr_enemy_spawn 0
+scoreboard players add #mr_spawn mr_enemy_aggro_time 0
+scoreboard players add #mr_spawn mr_enemy_endless_time 0
+scoreboard players add #mr_spawn mr_enemy_late_ping 0
+scoreboard players add #mr_spawn mr_event_chance 0
+scoreboard players add #mr_spawn mr_event_hemo_time 0
+scoreboard players add #mr_spawn mr_event_meteor_freq 0
+scoreboard players add #mr_spawn mr_mod_boogie_timer 0
+scoreboard players add #mr_spawn mr_nether_hellfire_cycle 0
+scoreboard players add #mr_spawn mr_obj_count 0
+scoreboard players add #mr_spawn mr_obj_endless 0
+scoreboard players add #mr_spawn mr_enemy_count 0
+
+
+# Regular countdown timers replacing scheduled functions.
+scoreboard objectives add mr_timer dummy
+
+scoreboard players add #mr_spawn mr_endless_mode 0
+execute unless score #mr_spawn mr_wave_cap matches 1.. run scoreboard players set #mr_spawn mr_wave_cap 5
+execute unless score #mr_spawn mr_event_threshold matches 1.. run scoreboard players set #mr_spawn mr_event_threshold 600

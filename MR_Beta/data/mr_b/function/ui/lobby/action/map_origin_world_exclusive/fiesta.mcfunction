@@ -1,5 +1,5 @@
 say map selected [fiesta]
-
+forceload remove all
 scoreboard players reset @s mr_player_map_menu_toggle
 function mr_b:set_placement/spawn_reset
 execute positioned 81 60 608 run function mr_b:set_placement/east_spawn

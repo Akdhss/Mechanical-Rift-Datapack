@@ -1,6 +1,6 @@
 execute at @s store result score @s mr_event_random run random value 1..13
 
-execute if score @s mr_wave_dlc matches 1.. unless score @s mr_wave_dlc matches 2 at @s store result score @s mr_event_random run random value 1..14
+execute if score #mr_spawn mr_wave_dlc matches 1.. unless score #mr_spawn mr_wave_dlc matches 2 at @s store result score @s mr_event_random run random value 1..14
 
 
 function mr_b:random_event/event_announce

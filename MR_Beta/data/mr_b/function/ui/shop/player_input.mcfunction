@@ -24,12 +24,11 @@ execute if items entity @s player.cursor *[minecraft:custom_data~{btn_tag:item_s
 execute if items entity @s player.cursor *[minecraft:custom_data~{btn_id:sell}] run trigger mr_shop_book_index set -1
 
 # --- Safe Cleanup ---
-clear @s *[minecraft:custom_data~{shop_item:1b}]
 execute if items entity @s player.cursor *[minecraft:custom_data~{shop_item:1b}] run item replace entity @s player.cursor with minecraft:air
 
 
 
-execute as @e[tag=menu_cart,distance=0..,type=minecraft:chest_minecart] at @s run function mr_b:ui/shop/tick
+execute as @e[tag=menu_cart,distance=0..,type=minecraft:chest_minecart] if score @s shop_id = @p shop_id at @s run function mr_b:ui/shop/tick
 
 scoreboard players reset @s shop_page
 scoreboard players reset @s shop_page_extra

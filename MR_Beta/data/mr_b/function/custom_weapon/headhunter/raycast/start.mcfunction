@@ -23,7 +23,7 @@ execute if score .random global_random matches 3 run playsound mr_b:custom_weapo
 playsound mr_b:custom_weapon/headhunter/hh_shot_ally_far master @a[tag=!raycast_hh,distance=25..] ~ ~ ~ 2 1
 
 
-execute as @a[tag=raycast_hh] anchored eyes positioned ^ ^ ^ run function mr_b:custom_weapon/headhunter/raycast/laser
+execute as @a[tag=raycast_hh] anchored eyes positioned ^ ^ ^ run function mr_b:general/raycast/movement_error/headhunter
 
 
 

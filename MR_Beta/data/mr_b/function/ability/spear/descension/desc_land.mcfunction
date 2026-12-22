@@ -7,11 +7,12 @@ effect give @s instant_health 1 3 true
 effect give @s saturation 1 10 true
 
 execute at @s as @e[team=rift_enemy,distance=..7.5] run tag @s add mr_shatter
-execute at @s as @e[team=rift_enemy,distance=..7.5] run data modify entity @s Motion set value [0f,1f,0f]
 execute at @s as @e[team=rift_enemy,distance=..2.5] run damage @s 50 explosion by @n[tag=desc_land,limit=1,distance=0..]
 execute at @s as @e[team=rift_enemy,distance=..4.5] run damage @s 30 explosion by @n[tag=desc_land,limit=1,distance=0..]
 execute at @s as @e[team=rift_enemy,distance=..7.5] run damage @s 15 explosion by @n[tag=desc_land,limit=1,distance=0..]
 tag @s remove desc_land
+
+execute at @s as @e[team=rift_enemy,distance=..7.5] run data modify entity @s Motion set value [0f,1f,0f]
 
 playsound minecraft:item.mace.smash_ground master @a ~ ~ ~ 1 0.6
 playsound minecraft:block.anvil.land master @a ~ ~ ~ 1 0.5

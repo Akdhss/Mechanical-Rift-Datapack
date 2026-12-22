@@ -10,7 +10,7 @@
         
         "effect": {
           "type": "run_function",
-          "function": "mr_b:ability/sword/guiding_wind/rotation"        
+          "function": "mr_b:general/impulse/rotation"        
         }
       },
       
@@ -40,7 +40,7 @@
         
         "effect": {
           "type": "run_function",
-          "function": "mr_b:ability/sword/guiding_wind/macro_jump_init"          
+          "function": "mr_b:general/impulse/macro_jump_init"          
         }
       }
     ]

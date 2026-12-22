@@ -15,5 +15,5 @@ playsound minecraft:entity.vindicator.ambient master @a ~ ~ ~ 1.8 0.8
 playsound minecraft:block.bell.use master @a ~ ~ ~ 1.7 1.2
 playsound minecraft:entity.player.attack.knockback master @a ~ ~ ~ 1.6 0.8
 
-execute as @e[tag=boss,type=pillager,name=Captain] run tellraw @a ["",{text:"[ The Captain ]  ",bold:true,color:"dark_red",font:"minecraft:default"},{text:"Rally to ME!",bold:true,color:"dark_red",font:"minecraft:illageralt"},{text:"  (Rally to ME!)",bold:true,color:"dark_red",font:"minecraft:default"}]
+tellraw @a ["",{text:"[ The Captain ]  ",bold:true,color:"dark_red",font:"minecraft:default"},{text:"Rally to ME!",bold:true,color:"dark_red",font:"minecraft:illageralt"},{text:"  (Rally to ME!)",bold:true,color:"dark_red",font:"minecraft:default"}]
 tag @s remove reinforcement_ready

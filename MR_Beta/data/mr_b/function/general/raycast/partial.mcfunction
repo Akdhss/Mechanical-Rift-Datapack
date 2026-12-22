@@ -6,4 +6,5 @@ execute if block ~ ~ ~ #minecraft:stairs run return run function mr_b:general/ra
 execute if block ~ ~ ~ #minecraft:doors run return run function mr_b:general/raycast/doors
 execute if block ~ ~ ~ #minecraft:walls run return run function mr_b:general/raycast/walls
 execute if block ~ ~ ~ #minecraft:wooden_shelves run return run function mr_b:general/raycast/shelves
+execute if block ~ ~ ~ #mr_b:raycast_bars run return run function mr_b:general/raycast/bars
 return 0

@@ -13,4 +13,6 @@ execute if score .blessing mr_ability_sanc_count matches 3 run tellraw @a [{text
 execute if score .blessing mr_ability_sanc_count matches 3 run tag @a[tag=sanc_activate] add sanc_finish
 execute if score .blessing mr_ability_sanc_count matches 3 run tag @a[tag=sanc_activate] remove sanc_activate
 execute unless entity @e[team=rift_enemy,tag=!sanc_blessing_target] run scoreboard players set .blessing mr_ability_sanc_count 4
-execute if score .blessing mr_ability_sanc_count matches ..3 run schedule function mr_b:ability/sword/sanctuary/sanc_wind 1.25s
+execute if score .blessing mr_ability_sanc_count matches ..3 run summon marker ~ ~ ~ {Tags:["mr_delayed_timer","mr_timer_sanc_wind","mr_timer_unset"]}
+execute if score .blessing mr_ability_sanc_count matches ..3 run execute as @e[tag=mr_timer_sanc_wind,tag=mr_timer_unset] run scoreboard players set @s mr_timer 25
+execute if score .blessing mr_ability_sanc_count matches ..3 run tag @e[tag=mr_timer_sanc_wind,tag=mr_timer_unset] remove mr_timer_unset

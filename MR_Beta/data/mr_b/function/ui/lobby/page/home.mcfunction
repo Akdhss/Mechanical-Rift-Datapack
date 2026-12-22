@@ -17,6 +17,7 @@ item replace entity @s container.17 with minecraft:black_stained_glass_pane[cust
 item replace entity @s container.18 with minecraft:black_stained_glass_pane[custom_data={lobby_item:1b},tooltip_display={hide_tooltip:true}] 1
 item replace entity @s container.19 with minecraft:black_stained_glass_pane[custom_data={lobby_item:1b},tooltip_display={hide_tooltip:true}] 1
 item replace entity @s container.21 with minecraft:black_stained_glass_pane[custom_data={lobby_item:1b},tooltip_display={hide_tooltip:true}] 1
+item replace entity @s container.23 with minecraft:black_stained_glass_pane[custom_data={lobby_item:1b},tooltip_display={hide_tooltip:true}] 1
 item replace entity @s container.25 with minecraft:black_stained_glass_pane[custom_data={lobby_item:1b},tooltip_display={hide_tooltip:true}] 1
 item replace entity @s container.26 with minecraft:black_stained_glass_pane[custom_data={lobby_item:1b},tooltip_display={hide_tooltip:true}] 1
 

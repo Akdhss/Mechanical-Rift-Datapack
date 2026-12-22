@@ -4,7 +4,7 @@ execute if entity @s[tag=traitor] run return fail
 execute if entity @s[tag=party_alive] run return fail
 execute if entity @s[tag=lily_consumed] run return fail
 execute if entity @s[tag=silenced] run return fail
-execute if entity @e[tag=wave_starting,type=marker,name=player_spawn] run return fail
+execute if data storage mr_b:main gamestate.wave_starting run return fail
 execute if score @s mr_enchant_lily_time matches 1.. run return fail
 
 tag @s add lily_used

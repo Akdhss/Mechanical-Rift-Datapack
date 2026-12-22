@@ -1,15 +1,15 @@
 scoreboard players reset @s mr_enemy_count
-scoreboard players reset @s mr_enemy_spawn
-scoreboard players reset @s mr_wave
-scoreboard players reset @s mr_wave_count
-scoreboard players reset @s mr_event_time
-scoreboard players reset @s mr_wave_delay
-tag @s remove run_ongoing
-tag @s remove wave_starting
-tag @s remove run_fail_end
-bossbar remove boss_bar 
+scoreboard players reset #mr_spawn mr_enemy_spawn
+scoreboard players reset #mr_spawn mr_wave
+scoreboard players reset #mr_spawn mr_wave_count
+scoreboard players reset #mr_spawn mr_event_time
+scoreboard players reset #mr_spawn mr_wave_delay
+data remove storage mr_b:main gamestate.run_ongoing
+data remove storage mr_b:main gamestate.pregame_prep
+data remove storage mr_b:main gamestate.wave_starting
+data remove storage mr_b:main gamestate.run_fail_end
+function mr_b:boss/bar/clear
 bossbar remove wave_progress
-bossbar remove ability_cd
 bossbar remove wave_delay
 function mr_b:objective/obj_clear
 

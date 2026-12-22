@@ -11,6 +11,6 @@ scoreboard players reset .distance global_range
 tag @s remove anchor_set_up
 tag @s remove set_up_done
 
-execute as @e[name=anchor_1] at @s run tp @e[name=anchor_1_body,predicate=mr_b:find/match_id] ~ ~ ~
-execute as @e[name=anchor_2] at @s run tp @e[name=anchor_2_body,predicate=mr_b:find/match_id] ~ ~ ~
+execute at @e[name=anchor_1,predicate=mr_b:find/match_id,limit=1] run tp @e[name=anchor_1_body,predicate=mr_b:find/match_id] ~ ~ ~
+execute at @e[name=anchor_2,predicate=mr_b:find/match_id,limit=1] run tp @e[name=anchor_2_body,predicate=mr_b:find/match_id] ~ ~ ~
 

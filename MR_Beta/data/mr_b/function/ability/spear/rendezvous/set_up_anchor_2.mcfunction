@@ -5,4 +5,4 @@ tag @s add anchor_2_set
 
 function mr_b:ability/spear/rendezvous/set_up/start
 
-execute as @e[name=anchor_2] at @s run tp @e[name=anchor_2_body,predicate=mr_b:find/match_id] ~ ~ ~
+execute at @e[name=anchor_2,predicate=mr_b:find/match_id,limit=1] run tp @e[name=anchor_2_body,predicate=mr_b:find/match_id] ~ ~ ~

@@ -59,3 +59,5 @@ item replace entity @s container.23 with minecraft:magenta_stained_glass_pane[mi
 
 
 item replace entity @s container.21 with minecraft:netherite_sword[lore=[[{"text":"[1x] Costs 150 Nitronic","italic":false}], [{"text":"Unique: Only one copy may be owned at a time.","color":"gold","italic":false}], [ {"text":"A precision sidearm with a scope and powerful headshots.","italic":false}]],item_name=[{"text":"Headhunter","color":"dark_gray","bold":true}],rarity=epic,custom_data={shop_item:1b,btn_id:8,btn_tag:equipment}] 1
+
+execute if entity @p[tag=item_set_bought,tag=!class_freemix,tag=player_input_ui] run item replace entity @s container.21 with minecraft:barrier[minecraft:custom_data={shop_item:1b},minecraft:custom_name={"text":"Headhunter - Class Locked","color":"red","italic":false},minecraft:lore=[[{"text":"Unavailable after selecting a class.","color":"dark_red","italic":false}]]] 1

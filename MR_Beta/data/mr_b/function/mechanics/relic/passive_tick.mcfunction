@@ -1,7 +1,7 @@
 # All relic passives are evaluated as the owning player.
 # They only function while that player's run relics are applied and the run is active.
 execute unless entity @s[tag=mr_relic_applied] run return 0
-execute unless entity @e[name=player_spawn,type=marker,tag=run_ongoing,limit=1] run return 0
+execute unless data storage mr_b:main gamestate.run_ongoing run return 0
 
 # Threat Awareness: private glow particles visible only to this player.
 execute if score @s mr_relic_threat matches 1.. run scoreboard players add @s mr_relic_threat_timer 1

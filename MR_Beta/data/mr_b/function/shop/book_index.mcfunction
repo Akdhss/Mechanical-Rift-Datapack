@@ -1,6 +1,6 @@
 function mr_b:shop/player_inventory_check
 
-execute if score @s mr_shop_book_index matches -1 unless entity @e[name=player_spawn,tag=run_ongoing,distance=0..,type=marker] run function mr_b:shop/sell_check
+execute if score @s mr_shop_book_index matches -1 unless data storage mr_b:main gamestate.run_ongoing run function mr_b:shop/sell_check
 
 #equipment
 execute if score @s mr_shop_book_index matches 5 run scoreboard players set @s mr_shop_item 5

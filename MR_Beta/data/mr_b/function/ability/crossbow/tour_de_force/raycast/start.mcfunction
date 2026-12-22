@@ -12,7 +12,7 @@ item modify entity @s weapon.mainhand {"type":"minecraft:set_components","compon
 
 
 # normal bullets stop at walls; the final bullet does not
-execute as @a[tag=raycast_tdf] anchored eyes positioned ^ ^ ^ run function mr_b:ability/crossbow/tour_de_force/raycast/laser
+execute as @a[tag=raycast_tdf] anchored eyes positioned ^ ^ ^ run function mr_b:general/raycast/movement_error/tour_de_force
 
 tag @e[tag=tdf_hit] remove tdf_hit
 scoreboard players reset .distance global_range

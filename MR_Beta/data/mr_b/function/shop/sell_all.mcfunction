@@ -21,7 +21,7 @@ attribute @s knockback_resistance base reset
 
 
 clear @s
-execute if entity @e[name=player_spawn,tag=vape_enabled,tag=wave_starting] run give @s minecraft:heavy_core[food={can_always_eat:1b,nutrition:1,saturation:1},custom_data={mr_vape:1b},custom_name=[{text:"Oxygen Canister",italic:false,color:"light_purple",bold:true}],lore=[{text:"Right-click periodically to maintain your oxygen levels.",italic:false,color:"gray"}],use_cooldown={seconds:1,cooldown_group:"nondroppable"},attribute_modifiers=[{type:entity_interaction_range,amount:0,operation:add_multiplied_total,id:"1796671309510"}],tooltip_display={hidden_components:[attribute_modifiers]},consumable={consume_seconds:1000000000,animation:bow,has_consume_particles:0b}] 1
+execute if data storage mr_b:main gamestate.wave_starting if entity @e[name=player_spawn,tag=vape_enabled] run give @s minecraft:heavy_core[food={can_always_eat:1b,nutrition:1,saturation:1},custom_data={mr_vape:1b},custom_name=[{text:"Oxygen Canister",italic:false,color:"light_purple",bold:true}],lore=[{text:"Right-click periodically to maintain your oxygen levels.",italic:false,color:"gray"}],use_cooldown={seconds:1,cooldown_group:"nondroppable"},attribute_modifiers=[{type:entity_interaction_range,amount:0,operation:add_multiplied_total,id:"1796671309510"}],tooltip_display={hidden_components:[attribute_modifiers]},consumable={consume_seconds:1000000000,animation:bow,has_consume_particles:0b}] 1
 
 advancement grant @s only mr_b:inventory_check
 

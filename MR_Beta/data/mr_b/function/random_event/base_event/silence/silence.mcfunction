@@ -3,11 +3,11 @@
 tag @e[team=rift_enemy,distance=0..] add silenced
 tag @a[team=rift_party] add silenced
 
-execute as @e[name=player_spawn,distance=0..] if score @s mr_difficulty matches ..2 as @e[team=rift_enemy,distance=0..] if score @s mr_effect_silence_time matches ..125 run scoreboard players set @s mr_effect_silence_time 125
-execute as @e[name=player_spawn,distance=0..] if score @s mr_difficulty matches 3.. as @e[team=rift_enemy,distance=0..] if score @s mr_effect_silence_time matches ..250 run scoreboard players set @s mr_effect_silence_time 250
+execute as @e[name=player_spawn,distance=0..] if score #mr_spawn mr_difficulty matches ..2 as @e[team=rift_enemy,distance=0..] if score @s mr_effect_silence_time matches ..125 run scoreboard players set @s mr_effect_silence_time 125
+execute as @e[name=player_spawn,distance=0..] if score #mr_spawn mr_difficulty matches 3.. as @e[team=rift_enemy,distance=0..] if score @s mr_effect_silence_time matches ..250 run scoreboard players set @s mr_effect_silence_time 250
 
-execute as @e[name=player_spawn,distance=0..] if score @s mr_difficulty matches ..2 as @a[team=rift_party,distance=0..] if score @s mr_effect_silence_time matches ..125 run scoreboard players set @s mr_effect_silence_time 125
-execute as @e[name=player_spawn,distance=0..] if score @s mr_difficulty matches 3.. as @a[team=rift_party,distance=0..] if score @s mr_effect_silence_time matches ..250 run scoreboard players set @s mr_effect_silence_time 250
+execute as @e[name=player_spawn,distance=0..] if score #mr_spawn mr_difficulty matches ..2 as @a[team=rift_party,distance=0..] if score @s mr_effect_silence_time matches ..125 run scoreboard players set @s mr_effect_silence_time 125
+execute as @e[name=player_spawn,distance=0..] if score #mr_spawn mr_difficulty matches 3.. as @a[team=rift_party,distance=0..] if score @s mr_effect_silence_time matches ..250 run scoreboard players set @s mr_effect_silence_time 250
 
 execute as @a[tag=silenced] store result bossbar silence_effect max run scoreboard players get @s mr_effect_silence_time
 

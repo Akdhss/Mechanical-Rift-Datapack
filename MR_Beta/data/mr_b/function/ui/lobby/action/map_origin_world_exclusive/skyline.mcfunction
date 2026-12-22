@@ -1,5 +1,5 @@
 say map selected [skyline]
-
+forceload remove all
 scoreboard players reset @s mr_player_map_menu_toggle
 function mr_b:set_placement/spawn_reset
 execute positioned -209.057 111 173.9 run function mr_b:set_placement/player_spawn

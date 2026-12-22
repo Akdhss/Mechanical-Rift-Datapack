@@ -1,4 +1,4 @@
-scoreboard players remove @s mr_obj_count 1
+scoreboard players remove #mr_spawn mr_obj_count 1
 tag @s remove obj_storm
 tag @s remove objective_active_force
 

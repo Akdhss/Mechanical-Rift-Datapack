@@ -3,8 +3,8 @@ tag @s remove objective_active_force
 tag @s remove objective_finished
 tag @s remove obj_storm
 tag @s remove obj_extract
-scoreboard players reset @s mr_obj_count
-scoreboard players reset @s mr_obj_endless
+scoreboard players reset #mr_spawn mr_obj_count
+scoreboard players reset #mr_spawn mr_obj_endless
 scoreboard players reset @s mr_obj_storm_duration
 scoreboard players reset @s mr_obj_extract_resource
 function mr_b:objective/extract/clear

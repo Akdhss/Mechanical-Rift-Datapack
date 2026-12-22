@@ -8,9 +8,9 @@ scoreboard players add @s mr_mod_poop_timer 1
 execute if entity @e[name=player_spawn,type=marker,tag=vape_enabled] unless entity @s[tag=mr_vape_active] run function mr_b:mechanics/modifiers/vape/start
 
 # Pressure rises by 1 every second while standing.
-execute unless predicate mr_b:wind_bolt if score @s mr_mod_poop_timer matches 15.. if score @e[name=player_spawn,type=marker,limit=1] mr_player_misc_setting_6 matches 1 run scoreboard players add @s mr_mod_poop_pressure 2
-execute unless predicate mr_b:wind_bolt if score @s mr_mod_poop_timer matches 15.. if score @e[name=player_spawn,type=marker,limit=1] mr_player_misc_setting_6 matches 2 run scoreboard players add @s mr_mod_poop_pressure 3
-execute unless predicate mr_b:wind_bolt if score @s mr_mod_poop_timer matches 15.. if score @e[name=player_spawn,type=marker,limit=1] mr_player_misc_setting_6 matches 3 run scoreboard players add @s mr_mod_poop_pressure 4
+execute unless predicate mr_b:wind_bolt if score @s mr_mod_poop_timer matches 15.. if score #mr_spawn mr_player_misc_setting_6 matches 1 run scoreboard players add @s mr_mod_poop_pressure 2
+execute unless predicate mr_b:wind_bolt if score @s mr_mod_poop_timer matches 15.. if score #mr_spawn mr_player_misc_setting_6 matches 2 run scoreboard players add @s mr_mod_poop_pressure 3
+execute unless predicate mr_b:wind_bolt if score @s mr_mod_poop_timer matches 15.. if score #mr_spawn mr_player_misc_setting_6 matches 3 run scoreboard players add @s mr_mod_poop_pressure 4
 # Sneaking relieves 5 pressure every second.
 execute if predicate mr_b:wind_bolt if score @s mr_mod_poop_timer matches 15.. run scoreboard players remove @s mr_mod_poop_pressure 10
 execute if predicate mr_b:wind_bolt if score @s mr_mod_poop_timer matches 15.. run playsound minecraft:block.fire.extinguish player @s ~ ~ ~ 0.8 0.7

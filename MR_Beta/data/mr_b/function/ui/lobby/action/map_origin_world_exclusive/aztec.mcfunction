@@ -1,6 +1,6 @@
 
 say map selected [aztec]
-
+forceload remove all
 scoreboard players reset @s mr_player_map_menu_toggle
 function mr_b:set_placement/spawn_reset
 execute positioned -17 57 80 run function mr_b:set_placement/lobby_spawn

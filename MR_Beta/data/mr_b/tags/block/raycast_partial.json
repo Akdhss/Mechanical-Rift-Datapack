@@ -5,6 +5,7 @@
     "#minecraft:stairs",
     "#minecraft:doors",
     "#minecraft:walls",
-    "#minecraft:wooden_shelves"
+    "#minecraft:wooden_shelves",
+    "#mr_b:raycast_bars"
   ]
 }

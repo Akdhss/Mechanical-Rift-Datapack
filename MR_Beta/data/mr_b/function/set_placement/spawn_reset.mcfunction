@@ -8,6 +8,16 @@ kill @e[name=west_spawn]
 kill @e[name=lobby_spawn]
 kill @e[name=player_spawn]
 
+# A newly selected map starts with no inherited run state or queued wave.
+data remove storage mr_b:main gamestate.pregame_prep
+data remove storage mr_b:main gamestate.run_ongoing
+data remove storage mr_b:main gamestate.wave_starting
+data remove storage mr_b:main gamestate.wave_finished
+scoreboard players set #mr_spawn mr_wave_delay 0
+scoreboard players set #mr_spawn mr_enemy_spawn 0
+scoreboard players set #mr_spawn mr_enemy_endless_time 0
+scoreboard players set #mr_spawn mr_obj_endless 0
+
 tellraw @a {text:"----------------------------------------",bold:true,color:"gold"}
 tellraw @a {text:"",bold:true,color:"gold"}
 
@@ -27,9 +37,8 @@ execute as @a[team=rift_party] run scoreboard players reset @s player_death
 execute as @a[tag=party_alive] run tag @s remove party_alive
 execute as @a[tag=party_dead] run tag @s remove party_dead
 execute as @a[team=rift_party] run scoreboard players reset @s mr_ability_castle_count
-bossbar remove boss_bar 
+function mr_b:boss/bar/clear
 bossbar remove wave_progress
-bossbar remove ability_cd
 bossbar remove wave_delay
 execute as @a[team=rift_party] at @s run function mr_b:mechanics/ready_state
 execute as @e[team=rift_party] run scoreboard players reset @s mr_enemy_credit_drop

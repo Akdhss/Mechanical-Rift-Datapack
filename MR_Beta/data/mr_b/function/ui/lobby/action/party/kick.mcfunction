@@ -1,4 +1,4 @@
-execute if score @e[name=player_spawn,limit=1,distance=0..] mr_team_max matches 1 run return run function mr_b:ui/lobby/action/party/kick_fail_solo
+execute if score #mr_spawn mr_team_max matches 1 run return run function mr_b:ui/lobby/action/party/kick_fail_solo
 
 # Prevent starting another vote while one is active.
 execute if score #party_kick_active mr_party_kick_count matches 1 run tellraw @s [{text:"-- A kick vote is already in progress. --",color:"red"}]

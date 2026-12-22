@@ -8,7 +8,7 @@ data modify storage mr_b:shop registry.enchant."5" set value {id:5,kind:"enchant
 data modify storage mr_b:shop registry.enchant."6" set value {id:6,kind:"enchant",name:"Feast",cost:100,lock:"general",key:"feast",hook:"mr_b:shop/hook/none"}
 data modify storage mr_b:shop registry.enchant."7" set value {id:7,kind:"enchant",name:"Joust",cost:100,lock:"locked",key:"joust",hook:"mr_b:shop/hook/none"}
 data modify storage mr_b:shop registry.enchant."8" set value {id:8,kind:"enchant",name:"Hail Mary",cost:100,lock:"general",key:"hail_mary",hook:"mr_b:shop/hook/none"}
-data modify storage mr_b:shop registry.enchant."9" set value {id:9,kind:"enchant",name:"Lily",cost:250,lock:"locked",key:"lily",hook:"mr_b:shop/hook/none"}
+data modify storage mr_b:shop registry.enchant."9" set value {id:9,kind:"enchant",name:"Lily",cost:250,lock:"general",key:"lily",hook:"mr_b:shop/hook/none"}
 data modify storage mr_b:shop registry.enchant."10" set value {id:10,kind:"enchant",name:"Season",cost:125,lock:"general",key:"season",hook:"mr_b:shop/hook/none"}
 data modify storage mr_b:shop registry.enchant."11" set value {id:11,kind:"enchant",name:"Wind Bolt",cost:175,lock:"locked",key:"wind_bolt",hook:"mr_b:shop/hook/none"}
 data modify storage mr_b:shop registry.enchant."12" set value {id:12,kind:"enchant",name:"Coalescence",cost:125,lock:"locked",key:"coalescence",hook:"mr_b:shop/hook/none"}

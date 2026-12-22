@@ -1,5 +1,7 @@
-execute as @e[tag=boss,type=ravager,limit=1] run data merge entity @s {fall_distance:0f}
-execute as @a[team=rift_party,distance=..5] run damage @s 15 mob_attack by @e[tag=boss,type=ravager,limit=1]
+data merge entity @s {fall_distance:0f}
+tag @s add mr_src
+execute as @a[team=rift_party,distance=..5] run damage @s 15 mob_attack by @e[tag=mr_src,limit=1]
+tag @s remove mr_src
 
 tag @s remove captain_leaping
 

@@ -22,8 +22,9 @@ execute if items entity @s player.cursor *[custom_data~{btn:"tp_lobby"}] run fun
 execute if items entity @s player.cursor *[custom_data~{btn:"tp_run"}] run function mr_b:ui/lobby/action/tp_run
 
 # --- main settings ---
-execute if items entity @s player.cursor *[custom_data~{btn:"difficulty"}] run function mr_b:mechanics/redirect/redirect_difficulty_up
-execute if items entity @s player.cursor *[custom_data~{btn:"dlc"}] run function mr_b:mechanics/redirect/redirect_game_dlc
+execute if items entity @s player.cursor *[custom_data~{btn:"difficulty"}] as @e[name=player_spawn,type=marker,limit=1] run function mr_b:mechanics/difficulty_up
+execute if items entity @s player.cursor *[custom_data~{btn:"dlc"}] as @e[name=player_spawn,type=marker,limit=1] run function mr_b:mechanics/game_dlc
+execute if items entity @s player.cursor *[custom_data~{btn:"endless"}] as @e[name=player_spawn,type=marker,limit=1] run function mr_b:mechanics/endless_toggle
 
 # --- party settings ---
 execute if items entity @s player.cursor *[custom_data~{btn:"invite"}] run function mr_b:ui/lobby/action/invite
@@ -40,6 +41,8 @@ execute if items entity @s player.cursor *[custom_data~{btn:"map_skyline"}] if s
 execute if items entity @s player.cursor *[custom_data~{btn:"map_shrine"}] if score .origin world_origin_exclusive matches 1 run function mr_b:ui/lobby/action/map_origin_world_exclusive/shrine
 execute if items entity @s player.cursor *[custom_data~{btn:"map_fiesta"}] if score .origin world_origin_exclusive matches 1 run function mr_b:ui/lobby/action/map_origin_world_exclusive/fiesta
 execute if items entity @s player.cursor *[custom_data~{btn:"map_warehouse"}] if score .origin world_origin_exclusive matches 1 run function mr_b:ui/lobby/action/map_origin_world_exclusive/warehouse
+execute if items entity @s player.cursor *[custom_data~{btn:"map_trench"}] if score .origin world_origin_exclusive matches 1 run function mr_b:ui/lobby/action/map_origin_world_exclusive/trench
+
 
 execute if items entity @s player.cursor *[custom_data~{btn:"risk_1"}] as @e[name=player_spawn,limit=1,distance=0..,type=marker] run function mr_b:ui/lobby/action/risk_tags/risk_1
 execute if items entity @s player.cursor *[custom_data~{btn:"risk_2"}] as @e[name=player_spawn,limit=1,distance=0..,type=marker] run function mr_b:ui/lobby/action/risk_tags/risk_2

@@ -1,12 +1,12 @@
 tag @s add deadshot_firing
-execute as @a[tag=deadshot_target] positioned ~-0.50 ~-0.50 ~-0.5 if entity @s[dx=0] positioned ~0.50 ~0.50 ~0.50 run function mr_b:random_event/base_event/deadshot/fire/stop
-execute if score @e[limit=1,name=player_spawn] mr_difficulty matches 1..2 if score @s mr_special_enemy_deadshot_snipe matches 600.. at @s as @a[distance=..75] at @s run playsound mr_b:enemy/deadshot/gunshot hostile @s ~ ~ ~ 0.02
-execute if score @e[limit=1,name=player_spawn] mr_difficulty matches 3 if score @s mr_special_enemy_deadshot_snipe matches 500.. at @s as @a[distance=..75] at @s run playsound mr_b:enemy/deadshot/gunshot hostile @s ~ ~ ~ 0.02
-execute if score @e[limit=1,name=player_spawn] mr_difficulty matches 4 if score @s mr_special_enemy_deadshot_snipe matches 400.. at @s as @a[distance=..75] at @s run playsound mr_b:enemy/deadshot/gunshot hostile @s ~ ~ ~ 0.02
+execute as @e[tag=deadshot_target,team=rift_party] positioned ~-0.50 ~-0.50 ~-0.5 if entity @s[dx=0] positioned ~0.50 ~0.50 ~0.50 run function mr_b:random_event/base_event/deadshot/fire/stop
+execute if score #mr_spawn mr_difficulty matches 1..2 if score @s mr_special_enemy_deadshot_snipe matches 600.. at @s as @a[distance=..75] at @s run playsound mr_b:enemy/deadshot/gunshot hostile @s ~ ~ ~ 0.02
+execute if score #mr_spawn mr_difficulty matches 3 if score @s mr_special_enemy_deadshot_snipe matches 500.. at @s as @a[distance=..75] at @s run playsound mr_b:enemy/deadshot/gunshot hostile @s ~ ~ ~ 0.02
+execute if score #mr_spawn mr_difficulty matches 4 if score @s mr_special_enemy_deadshot_snipe matches 400.. at @s as @a[distance=..75] at @s run playsound mr_b:enemy/deadshot/gunshot hostile @s ~ ~ ~ 0.02
 
-execute if score @e[limit=1,name=player_spawn] mr_difficulty matches 1..2 if score @s mr_special_enemy_deadshot_snipe matches 600.. as @a[tag=deadshot_target] positioned ~-0.50 ~-0.50 ~-0.5 if entity @s[dx=0] positioned ~0.50 ~0.50 ~0.50 run function mr_b:random_event/base_event/deadshot/fire/collision
-execute if score @e[limit=1,name=player_spawn] mr_difficulty matches 3 if score @s mr_special_enemy_deadshot_snipe matches 500.. as @a[tag=deadshot_target] positioned ~-0.50 ~-0.50 ~-0.5 if entity @s[dx=0] positioned ~0.50 ~0.50 ~0.50 run function mr_b:random_event/base_event/deadshot/fire/collision
-execute if score @e[limit=1,name=player_spawn] mr_difficulty matches 4 if score @s mr_special_enemy_deadshot_snipe matches 400.. as @a[tag=deadshot_target] positioned ~-0.50 ~-0.50 ~-0.5 if entity @s[dx=0] positioned ~0.50 ~0.50 ~0.50 run function mr_b:random_event/base_event/deadshot/fire/collision
+execute if score #mr_spawn mr_difficulty matches 1..2 if score @s mr_special_enemy_deadshot_snipe matches 600.. as @e[tag=deadshot_target,team=rift_party] positioned ~-0.50 ~-0.50 ~-0.5 if entity @s[dx=0] positioned ~0.50 ~0.50 ~0.50 run function mr_b:random_event/base_event/deadshot/fire/collision
+execute if score #mr_spawn mr_difficulty matches 3 if score @s mr_special_enemy_deadshot_snipe matches 500.. as @e[tag=deadshot_target,team=rift_party] positioned ~-0.50 ~-0.50 ~-0.5 if entity @s[dx=0] positioned ~0.50 ~0.50 ~0.50 run function mr_b:random_event/base_event/deadshot/fire/collision
+execute if score #mr_spawn mr_difficulty matches 4 if score @s mr_special_enemy_deadshot_snipe matches 400.. as @e[tag=deadshot_target,team=rift_party] positioned ~-0.50 ~-0.50 ~-0.5 if entity @s[dx=0] positioned ~0.50 ~0.50 ~0.50 run function mr_b:random_event/base_event/deadshot/fire/collision
 
 
 
